@@ -1,0 +1,7 @@
+# Local files produced by K.G.'s build/run/test scripts.
+/build/
+/data/
+/lib/
+
+# Local Python runner caches.
+/__pycache__/

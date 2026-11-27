@@ -1,0 +1,10 @@
+module FoundationsF26 {
+	requires javafx.controls;
+	requires java.sql;
+	requires com.h2database;
+	requires org.junit.jupiter.api;
+	requires org.junit.jupiter.params;
+	
+	opens applicationMain to javafx.graphics;
+	opens database to org.junit.platform.commons;
+}
