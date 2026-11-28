@@ -7,4 +7,5 @@ module FoundationsF26 {
 	
 	opens applicationMain to javafx.graphics;
 	opens database to org.junit.platform.commons;
+	opens guiCuratorLesson to org.junit.platform.commons;
 }
