@@ -1,0 +1,8 @@
+.root {-fx-font-family:Arial;-fx-font-size:13px;-fx-background-color:#f6f8fa;}
+.label {-fx-text-fill:#1f2328;}
+.tp3-card {-fx-background-color:white;-fx-border-color:#d0d7de;-fx-background-radius:6;-fx-border-radius:6;}
+.scroll-pane {-fx-background-color:transparent;-fx-background:#f6f8fa;}
+.button {-fx-background-color:white;-fx-border-color:#d0d7de;-fx-border-radius:6;-fx-background-radius:6;-fx-padding:6 14;-fx-text-fill:#1f2328;}
+.primary {-fx-background-color:#0969da;-fx-border-color:#0969da;-fx-text-fill:white;-fx-font-weight:bold;}
+.text-field,.text-area,.list-view {-fx-border-color:#d0d7de;-fx-border-radius:6;-fx-background-radius:6;}
+.text-area .content {-fx-background-color:white;}

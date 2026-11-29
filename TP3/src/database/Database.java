@@ -76,6 +76,7 @@ public class Database {
 	private Integer authenticatedUserId; // Independent of the account-details cache.
 	private Connection connection = null;		// Singleton to access the database 
 	private LessonStore lessonStore; // VG01-09: shares this connection and authenticated identity
+	private Tp3LessonServices tp3Services;
 	private LessonLockManager lockManager;	// J.L. HW3 prototype: Curator locks with a history
 	private Statement statement = null;			// The H2 Statement is used to construct queries
 	
@@ -142,6 +143,7 @@ public class Database {
             // J.L.: shares the same connection and session, so locks and their history are
             // checked against the same signed-in user as every other lesson operation
             lockManager = new LessonLockManager(connection, () -> authenticatedUserId);
+            tp3Services = new Tp3LessonServices(connection, () -> authenticatedUserId);
 			removeExpiredInvitations();	// Purge any invitations whose deadline has passed
 		} catch (ClassNotFoundException e) {
 			throw new SQLException("H2 JDBC driver is missing", e);
@@ -1882,6 +1884,23 @@ public class Database {
         if(!confirmed)return false;
         return lessonStore.deleteExperience(id,lessonId,true);
     }
+
+    /** KAN-29: only active Viewers receive public core information and numeric totals.
+     * Tested by ViewerFeatureTest.viewerListsEveryOwner and searchMatchesSavedTerms. */
+    public synchronized java.util.List<entityClasses.ViewerLesson> searchViewerLessons(String query) throws SQLException { return tp3Services.viewerLessons(query); }
+    /** KAN-29: reauthorize when opening a selected lesson; tested by ViewerFeatureTest.revokedViewerCannotRead. */
+    public synchronized entityClasses.ViewerLesson getViewerLesson(int id) throws SQLException { return tp3Services.viewerLesson(id); }
+    /** KAN-31: stable reviewer identity, rechecked against the persisted role; tested by RefinementFeatureTest. */
+    public synchronized int getAuthenticatedCuratorId() throws SQLException { return tp3Services.curator(); }
+    /** KAN-31: core text only, never notes or assessments; tested by RefinementFeatureTest.promptHasOnlyCoreText. */
+    public synchronized entityClasses.RefinementContent getRefinementContent(int id) throws SQLException { return tp3Services.core(id); }
+    /** KAN-31: create a pending review without changing the lesson; tested by RefinementFeatureTest.proposalDoesNotMutateLesson. */
+    public synchronized entityClasses.RefinementProposal createRefinementProposal(int id,int actor,entityClasses.RefinementContent original,entityClasses.RefinementContent suggested,String source) throws SQLException { return tp3Services.propose(id,actor,original,suggested,source); }
+    /** KAN-31: resume a review owned by this curator; tested by RefinementFeatureTest.otherCuratorCannotApply. */
+    public synchronized entityClasses.RefinementProposal getRefinementProposal(String id) throws SQLException { return tp3Services.proposal(id); }
+    /** KAN-31: explicit review decision, with transactional stale-write prevention; tested by RefinementFeatureTest. */
+    public synchronized void reviewRefinement(String id,boolean apply) throws SQLException { tp3Services.review(id,apply); }
+
     /** VG09: private curator metadata reserved for TP3; never returned in lesson/list reads. */
     public synchronized void setCuratorData(int lessonId,String notes,String searchTerms) throws SQLException {
         lessonStore.curatorData(lessonId,notes,searchTerms);

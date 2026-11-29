@@ -259,6 +259,12 @@ public class ViewCuratorLesson {
 		setupButtonUI(button_Quit, 90, 300, bottomY, false);
 		button_Quit.setOnAction((ignoredEvent) -> {ControllerCuratorLesson.performQuit(); });
 
+        Button refineWording = new Button("Refine wording");
+        refineWording.setId("curator-refine");
+        setupButtonUI(refineWording, 145, 400, bottomY, false);
+        refineWording.setOnAction(event -> guiRefinement.ViewRefinement.display(theStage, theUser, theLessonId));
+        theRootPane.getChildren().add(refineWording);
+
 		// The cards are added first so they are drawn behind the widgets placed on them
 		theRootPane.getChildren().addAll(
 			label_Breadcrumb, label_PageTitle, label_Details,

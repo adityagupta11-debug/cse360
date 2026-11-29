@@ -1,4 +1,4 @@
-"""Portable TP2 build/test/run commands. Requires a JDK 21+ and setup_dependencies.py."""
+"""Portable TP3 build/test/run commands. Requires a JDK 21+ and setup_dependencies.py."""
 from pathlib import Path
 import argparse
 import os
@@ -43,7 +43,7 @@ def build():
 def compile_tests():
     if TESTS.exists(): shutil.rmtree(TESTS)
     TESTS.mkdir(parents=True)
-    command(['javac','-encoding','UTF-8','--release','21','--module-path',str(LIB),'--add-modules','javafx.controls','-cp',os.pathsep.join([str(CLASSES),str(LIB/'h2.jar')]),'-d',str(TESTS)] + [str(p) for p in (ROOT/'tests').rglob('*.java')])
+    command(['javac','-encoding','UTF-8','--release','21','--module-path',str(LIB),'--add-modules','javafx.controls,org.junit.jupiter.api,org.junit.jupiter.params,com.google.gson,jdk.httpserver','-cp',os.pathsep.join([str(CLASSES),str(LIB/'h2.jar')]),'-d',str(TESTS)] + [str(p) for p in (ROOT/'tests').rglob('*.java')])
 
 def java(suite):
     return ['java','--enable-native-access=javafx.graphics','--module-path',str(LIB),'--add-modules','javafx.controls','-cp',os.pathsep.join([str(TESTS),str(CLASSES),str(LIB/'h2.jar')]),suite]
@@ -63,10 +63,21 @@ def test(suites):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['build','test','run'])
+    parser.add_argument('action',choices=['build','test','test-junit','run','demo'])
     parser.add_argument('suites',nargs='*')
     args=parser.parse_args()
     build()
     if args.action=='test': test(args.suites or SUITES)
+    elif args.action=='test-junit':
+        compile_tests(); REPORTS.mkdir(parents=True,exist_ok=True)
+        cp=os.pathsep.join([str(TESTS),str(CLASSES),str(LIB/'h2.jar'),str(LIB/'gson.jar')])
+        selectors=sum((['--select-class',name] for name in args.suites),[]) if args.suites else ['--scan-class-path']
+        result=subprocess.run(['java','--enable-native-access=javafx.graphics','--module-path',str(LIB),'--add-modules','javafx.controls,jdk.httpserver','-jar',str(ROOT/'tools/junit-console.jar'),'execute','--class-path',cp,'--disable-ansi-colors','--fail-if-no-tests','--reports-dir',str(REPORTS/'junit')]+selectors,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)
+        (REPORTS/'tp3-junit.txt').write_text(result.stdout,encoding='utf-8');print(result.stdout)
+        if result.returncode:raise SystemExit(result.returncode)
+    elif args.action=='demo':
+        (ROOT/'data').mkdir(exist_ok=True)
+        if not (ROOT/'data/TP3Demo.mv.db').exists():command(java('testingAutomation.Tp3DemoData'))
+        command(['java','--enable-native-access=javafx.graphics','-Dcse360.db.url=jdbc:h2:./data/TP3Demo','--module-path',os.pathsep.join([str(LIB),str(CLASSES)]),'-m','FoundationsF26/applicationMain.FoundationsMain'])
     elif args.action=='run':
-        command(['java','--enable-native-access=javafx.graphics','--module-path',os.pathsep.join([str(LIB),str(CLASSES)]),'-m','FoundationsF26/applicationMain.FoundationsMain'])
+        command(['java','--enable-native-access=javafx.graphics','-Dcse360.db.url=jdbc:h2:./data/Team53','--module-path',os.pathsep.join([str(LIB),str(CLASSES)]),'-m','FoundationsF26/applicationMain.FoundationsMain'])
