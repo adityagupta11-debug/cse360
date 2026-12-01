@@ -9,3 +9,7 @@
 tools/
 
 Kanish Sprint 1 Evidence/
+
+# Keep Kanish's design artifacts local until requested for publication.
+/deliverables/kanish/design/
+/deliverables/kanish/*.pdf

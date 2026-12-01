@@ -1,7 +1,7 @@
 # Kanish - TP3 deliverables
 
-- `design/Kanish_TP3_Design.asta`: native Astah UML project with nine editable diagrams.
-- `design/BuildKanishDesign.java`: Astah API source for the model. Astah jars are not redistributed.
+- The native Astah project and nine editable diagrams are kept in the local handoff package and shared Drive folder.
+- Diagram construction source is also retained locally; design artifacts are currently excluded from Git.
 - `manual-tests/cases.json`: ten feature procedures and six team integration procedures.
 - `recording/ai-wording-response.json`: AI-proposed wording for manual paste/review, not a claimed Ollama response.
 - `recording/wording-review.txt`: comparison with the original meaning.
