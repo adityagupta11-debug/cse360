@@ -51,6 +51,8 @@ public final class ViewViewerHome {
             () -> {
               search.clear();
               controller.search();
+              // A new scene must focus search, rather than retaining the old login-button position.
+              javafx.application.Platform.runLater(search::requestFocus);
             });
     search.setOnAction(e -> controller.search());
     open = PageLayout.button("Explore lesson", "viewer-open", controller::open);
@@ -84,5 +86,7 @@ public final class ViewViewerHome {
         status,
         null);
     controller.search();
+    // A new scene must focus search, rather than retaining the old login-button position.
+    javafx.application.Platform.runLater(search::requestFocus);
   }
 }

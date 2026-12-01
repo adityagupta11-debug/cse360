@@ -1,0 +1,5 @@
+{
+  "title": "Set the JavaFX module path before launch",
+  "situation": "The team could not launch the JavaFX application in Eclipse.",
+  "lessonText": "Configure the JavaFX module path before launching the application in Eclipse."
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "KG-M01",
+    "name": "Viewer list and search",
+    "owner": "Kanish",
+    "requirement": "Viewer listing/search",
+    "preconditions": "Sign in as viewer in the isolated demo.",
+    "steps": "List both seeded lessons. Search JavaFX, then MODULEPATH, then JavaFX modulepath. Search zz_no_match_728. Choose Clear search.",
+    "expected": "All owners are listed. Core and saved-term searches find the JavaFX lesson; absent text gives an empty result; Clear restores the list.",
+    "why_manual": "A person checks list readability, match-count wording and the empty state.",
+    "automated_or_dependency": "ViewerFeatureTest; Tp3WindowTests"
+  },
+  {
+    "id": "KG-M02",
+    "name": "Read-only lesson and privacy",
+    "owner": "Kanish",
+    "requirement": "Viewer exploration and privacy",
+    "preconditions": "Use the two seeded lessons and the private instructional note.",
+    "steps": "Open the JavaFX result. Read its core information and totals. Try editing its text. Return using Back. Open the second lesson.",
+    "expected": "No editable core fields or private notes, scores or feedback appear. First lesson has 1 experience, 2.5 elapsed hours and 2.5 effort hours; second has zero totals. Back retains the search.",
+    "why_manual": "Checks presentation, read-only affordances and meaningful labels.",
+    "automated_or_dependency": "ViewerFeatureTest; Tp3WindowTests"
+  },
+  {
+    "id": "KG-M03",
+    "name": "Keyboard and small-window navigation",
+    "owner": "Kanish",
+    "requirement": "Usable Viewer and refinement windows",
+    "preconditions": "Launch at 1000x760, then resize to 740x600.",
+    "steps": "Use Tab and Shift+Tab through Viewer search/open/back. Repeat on refinement. Scroll to Apply and Discard. Use Enter only on the focused intended control.",
+    "expected": "Every input, action and status can be reached. Labels and original/proposed text remain readable; no action is hidden permanently.",
+    "why_manual": "Physical focus order, keyboard usability and visual layout need human observation.",
+    "automated_or_dependency": "UI workflow is automated; physical-keyboard check is recorded separately."
+  },
+  {
+    "id": "KG-M04",
+    "name": "Review real AI wording",
+    "owner": "Kanish",
+    "requirement": "AI refinement and meaning preservation",
+    "preconditions": "Sign in as curator. Open JavaFX launch configuration and choose Refine wording.",
+    "steps": "Copy AI prompt. Read that it contains only core text. Obtain wording from an AI tool or use the supplied AI wording response. Paste its three fields, identify the actual source and choose Review pasted wording. Compare each original and proposed sentence before applying.",
+    "expected": "Preparing the review changes no lesson text. Original and proposed remain side by side. The suggestion preserves facts, actor, context and lesson; no invented result or claim is accepted.",
+    "why_manual": "Meaning preservation and whether text is genuinely clearer cannot be established by a validator alone.",
+    "automated_or_dependency": "RefinementFeatureTest; manual semantic comparison"
+  },
+  {
+    "id": "KG-M05",
+    "name": "Edit candidate and discard",
+    "owner": "Kanish",
+    "requirement": "Curator edits/rejects proposed wording",
+    "preconditions": "Load a fresh refinement form for a known lesson.",
+    "steps": "Edit a proposed title before Review. Prepare it. Choose Discard suggestion. Reopen the lesson as its contributor.",
+    "expected": "The discarded wording is not saved. The original text remains unchanged and the form returns to entry mode.",
+    "why_manual": "Checks understandable review/edit/discard controls and confirmation text.",
+    "automated_or_dependency": "RefinementFeatureTest; Tp3WindowTests"
+  },
+  {
+    "id": "KG-M06",
+    "name": "Apply and contributor indicator",
+    "owner": "Kanish",
+    "requirement": "Explicit Apply and contributor visibility",
+    "preconditions": "Note the lesson title, owner, category and lock state before review.",
+    "steps": "Prepare the supplied clearer wording and choose Apply reviewed wording. Return to the lesson. Sign in as alice and open her lesson details through My Lessons / Search.",
+    "expected": "Reviewed title/situation/lesson are saved. Owner, category and locks are preserved. Contributor details say Edited by curator.",
+    "why_manual": "Checks that a real contributor can understand and locate the edit indicator.",
+    "automated_or_dependency": "RefinementFeatureTest; existing ViewLessonDetails"
+  },
+  {
+    "id": "KG-M07",
+    "name": "Validation and recoverable input",
+    "owner": "Kanish",
+    "requirement": "Invalid proposals",
+    "preconditions": "Open a fresh refinement form.",
+    "steps": "Try title Bug, blank situation, blank source, and unchanged original text, one at a time. Choose Review for each. Correct the input after each error.",
+    "expected": "Clear errors are shown, invalid proposals are not accepted, and entered candidate text is retained for correction. Valid corrected input can be reviewed.",
+    "why_manual": "A person judges whether the errors explain how to recover.",
+    "automated_or_dependency": "RefinementFeatureTest; Tp3WindowTests"
+  },
+  {
+    "id": "KG-M08",
+    "name": "Stale change and session safety",
+    "owner": "Kanish",
+    "requirement": "Concurrency and authorization",
+    "preconditions": "Use an isolated test database and two sessions; never a production/team database.",
+    "steps": "Prepare a review. In another authorized session, edit the same core text. Return and Apply the older review. Repeat with logout/role revocation while a request is pending.",
+    "expected": "Old wording never overwrites newer content. A switched/revoked session is rejected. The error tells the Curator to reload/discard.",
+    "why_manual": "Shows the user-facing explanation of a race/session change. Database race mechanics are covered by JUnit.",
+    "automated_or_dependency": "RefinementFeatureTest; Tp3WindowTests"
+  },
+  {
+    "id": "KG-M09",
+    "name": "AI unavailable and privacy",
+    "owner": "Kanish",
+    "requirement": "Provider failure handling",
+    "preconditions": "Optional local path only: set TP3_OLLAMA_MODEL to an installed local model.",
+    "steps": "With Ollama stopped, choose Generate with local AI. After the error, use the manual paste path. With a working local model, inspect that only title/situation/lesson are sent and review its actual response.",
+    "expected": "Unavailable AI gives an actionable error and changes no lesson. Manual paste remains usable. No private notes or assessments enter the prompt.",
+    "why_manual": "Checks genuine provider availability and human-readable failure feedback.",
+    "automated_or_dependency": "OllamaProviderTest uses a stub, not a live model-quality test."
+  },
+  {
+    "id": "KG-M10",
+    "name": "Restart and recording readiness",
+    "owner": "Kanish",
+    "requirement": "Persistence and presentation",
+    "preconditions": "Apply one review and discard another in an isolated database.",
+    "steps": "Quit and relaunch the same database. Read the applied lesson as Viewer and contributor. Reopen the exported Javadoc and native Astah file. Record a short screen/audio sample.",
+    "expected": "Applied content survives restart. Discarded text does not replace the lesson. Documentation opens; diagram labels and code are readable; narration is understandable.",
+    "why_manual": "Assesses real playback and presentation quality.",
+    "automated_or_dependency": "ViewerFeatureTest; RefinementFeatureTest; separate recording check"
+  },
+  {
+    "id": "TEAM-M01",
+    "name": "Whole and field locks",
+    "owner": "Joshua",
+    "requirement": "Lock/unlock and history",
+    "preconditions": "Use Curator and owning Contributor accounts on a disposable lesson.",
+    "steps": "Lock the whole lesson, then attempt Contributor edit/delete. Unlock it. Lock only Title and change Situation as the Contributor. Repeat the same lock twice, then unlock. Inspect history.",
+    "expected": "Whole lock prevents edit/delete. Locked title cannot change; unlocked fields can. Repeated unchanged locks do not add fake changes. History identifies the Curator, target and time.",
+    "why_manual": "Cross-role usability and meaningful history display.",
+    "automated_or_dependency": "Owner confirmation and final integrated execution pending."
+  },
+  {
+    "id": "TEAM-M02",
+    "name": "History after deletion",
+    "owner": "Joshua",
+    "requirement": "Persistent lock audit",
+    "preconditions": "Use a disposable lesson with a real lock/unlock history.",
+    "steps": "Record its ID and history. Unlock every field. Delete it as its owner. Read history through the supported Curator workflow or documented database test.",
+    "expected": "Deletion does not erase prior lock events; a deleted lesson cannot be reopened as live content.",
+    "why_manual": "Confirms an instructional reviewer can retrieve and interpret old events.",
+    "automated_or_dependency": "Owner confirmation and final integrated execution pending."
+  },
+  {
+    "id": "TEAM-M03",
+    "name": "Assessment ownership and privacy",
+    "owner": "Vishwam",
+    "requirement": "Score/feedback and Contributor privacy",
+    "preconditions": "Use lessons owned by alice and bob plus Viewer/Curator accounts.",
+    "steps": "Record a supported score and feedback as Curator. Read as the owner, another Contributor and Viewer. Try blank/non-numeric/out-of-range score input using the feature-defined range.",
+    "expected": "Only the owning Contributor sees their assessment. Other Contributors and Viewers never receive private notes, scores or feedback. Invalid scores give clear errors without losing existing assessment.",
+    "why_manual": "Checks correct audience, score labels and recovery wording.",
+    "automated_or_dependency": "Await assessment feature and its documented score range; no invented range."
+  },
+  {
+    "id": "TEAM-M04",
+    "name": "Statistics arithmetic",
+    "owner": "Aditya (545)",
+    "requirement": "Merge time and effort",
+    "preconditions": "Use two same-kind lessons with three experiences: durations 2, 4, 6 hours; participant effort A=1,2,3 and B=1,2,3.",
+    "steps": "Select both lessons and generate merged statistics. Read the attempt count, mean/min/max duration and per-member effort. Deselect one lesson and recompute.",
+    "expected": "For both lessons: attempts 3, duration mean 4, minimum 2, maximum 6. Each member has total effort 6 and mean effort 2 per attempt. Explain the denominator if the final feature uses a different defined measure. No duplicate counting.",
+    "why_manual": "Confirms labels and denominators convey statistically useful information.",
+    "automated_or_dependency": "Await statistics owner implementation and denominator agreement."
+  },
+  {
+    "id": "TEAM-M05",
+    "name": "Statistics visibility and hours",
+    "owner": "Aditya (545)",
+    "requirement": "Contributor visibility and effort review",
+    "preconditions": "Use merged statistics and a Contributor-owned lesson.",
+    "steps": "Read statistics as the Contributor before publication. Publish as Curator; read again. Hide them and repeat. Inspect individual member hours as Curator.",
+    "expected": "Curator-added statistics start hidden and follow the visibility control. Individual hours agree with saved experience rows. Viewer privacy still holds.",
+    "why_manual": "Checks comprehensible visibility state and correct role-specific presentation.",
+    "automated_or_dependency": "Owner confirmation and final integrated execution pending."
+  },
+  {
+    "id": "TEAM-M06",
+    "name": "AI search terms reviewed before save",
+    "owner": "Aditya (515)",
+    "requirement": "AI terms and Viewer integration",
+    "preconditions": "Use a Curator lesson with a keyword absent from its core wording.",
+    "steps": "Request genuine AI terms. Accept one, edit another, reject a third and add a manual alias. Inspect stored terms before and after Save. Search accepted/manual terms as Viewer; search a rejected unique term.",
+    "expected": "Nothing auto-saves. Saved accepted/edited/manual terms match Viewer search; rejected unique terms do not. Private notes are never exposed.",
+    "why_manual": "Assesses relevant aliases and genuine Curator control.",
+    "automated_or_dependency": "Await search-term feature; the Viewer already reads lessonCuratorDB.searchTerms."
+  }
+]

@@ -1,9 +1,12 @@
 """Portable TP3 build/test/run commands. Requires a JDK 21+ and setup_dependencies.py."""
 from pathlib import Path
 import argparse
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 import os
 import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 LIB = ROOT / 'lib'
@@ -72,9 +75,17 @@ if __name__=='__main__':
         compile_tests(); REPORTS.mkdir(parents=True,exist_ok=True)
         cp=os.pathsep.join([str(TESTS),str(CLASSES),str(LIB/'h2.jar'),str(LIB/'gson.jar')])
         selectors=sum((['--select-class',name] for name in args.suites),[]) if args.suites else ['--scan-class-path']
-        result=subprocess.run(['java','--enable-native-access=javafx.graphics','--module-path',str(LIB),'--add-modules','javafx.controls,jdk.httpserver','-jar',str(ROOT/'tools/junit-console.jar'),'execute','--class-path',cp,'--disable-ansi-colors','--fail-if-no-tests','--reports-dir',str(REPORTS/'junit')]+selectors,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)
-        (REPORTS/'tp3-junit.txt').write_text(result.stdout,encoding='utf-8');print(result.stdout)
+        junit_reports=REPORTS/'junit'
+        if junit_reports.exists(): shutil.rmtree(junit_reports)
+        result=subprocess.run(['java','--enable-native-access=javafx.graphics','--module-path',str(LIB),'--add-modules','javafx.controls,jdk.httpserver','-jar',str(ROOT/'tools/junit-console.jar'),'execute','--class-path',cp,'--disable-ansi-colors','--fail-if-no-tests','--reports-dir',str(REPORTS/'junit')]+selectors,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=180)
+        suites=[ET.parse(p).getroot() for p in junit_reports.glob('TEST-*.xml')]
+        counts={key:sum(int(s.get(key,'0')) for s in suites) for key in ['tests','failures','errors','skipped']}
+        summary='JUnit XML summary: '+', '.join(f'{key}={value}' for key,value in counts.items())
+        report=result.stdout+'\n'+summary+'\n'
+        (REPORTS/'tp3-junit.txt').write_text(report,encoding='utf-8');print(report)
         if result.returncode:raise SystemExit(result.returncode)
+        if not counts['tests'] or counts['failures'] or counts['errors']:
+            raise SystemExit('JUnit did not produce a successful fresh execution report.')
     elif args.action=='demo':
         (ROOT/'data').mkdir(exist_ok=True)
         if not (ROOT/'data/TP3Demo.mv.db').exists():command(java('testingAutomation.Tp3DemoData'))

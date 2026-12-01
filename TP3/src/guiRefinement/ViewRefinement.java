@@ -99,6 +99,7 @@ public final class ViewRefinement {
         () -> guiCuratorLesson.ViewCuratorLesson.displayCuratorLesson(stage, user, id));
     scene = stage.getScene();
     controller.load();
+    javafx.application.Platform.runLater(title::requestFocus);
   }
 
   boolean isCurrent() {
@@ -146,7 +147,7 @@ public final class ViewRefinement {
     sourceLabel.setText(
         generate.isDisabled()
             ? "Manual AI input is available. Local generation requires an installed Ollama model"
-                  + " and TP3_OLLAMA_MODEL."
+                + " and TP3_OLLAMA_MODEL."
             : "Local AI is configured. You can also paste output from your team's chosen tool.");
   }
 

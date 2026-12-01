@@ -1,0 +1,5 @@
+Original title: JavaFX launch configuration
+Original situation: The team could not start the JavaFX application in Eclipse.
+Original lesson: Configure the module path before running the JavaFX application.
+
+Review: The revised title states the same configuration action directly. The situation keeps the same team, failure and Eclipse context. The lesson keeps the module-path-before-launch advice. No successful outcome, tool version, additional cause or measured benefit is invented. These are AI-proposed words for manual paste and review, not a recorded local Ollama response.
