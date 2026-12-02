@@ -161,6 +161,85 @@ class Tp3WindowTests extends FeatureFixture {
         });
   }
 
+  /**
+   * A.G. (545) TP3 Statistics: the real Curator Statistics page and the contributor's lesson
+   * page, against isolated H2. Validates ViewStatistics/ControllerStatistics wiring for stories
+   * ST1-ST4: Save is disabled until Compute, a selection change invalidates results, statistics
+   * start hidden, and Share/Hide control the contributor's lesson page.
+   */
+  @Test
+  void curatorStatisticsWorkflow() throws Exception {
+    fx(
+        () -> {
+          stage = new Stage();
+          FoundationsMain.database = db;
+          login("alice");
+          db.addExperience(
+              aliceLesson,
+              new LessonExperience(
+                  aliceLesson,
+                  "Rebuilt the run configuration",
+                  "Added the JavaFX module path and reran the application",
+                  new java.math.BigDecimal("2"),
+                  java.util.List.of(
+                      new LessonExperience.Effort("Kanish Garg", new java.math.BigDecimal("1.5")),
+                      new LessonExperience.Effort("Aditya Gupta", new java.math.BigDecimal("1")))));
+          login("bob");
+          db.addLesson(
+              new LessonsLearned(
+                  "bob",
+                  "Install the H2 driver",
+                  "Tools and Setup",
+                  "The application stopped because the H2 driver was missing.",
+                  "Run the dependency setup script before the first build on a new computer."));
+          login("carol");
+          var curator = user("carol", false, false, false, true);
+          // Opened directly: ControllerCuratorLesson keeps the Database from its first use in
+          // this JVM, so after another test the Curator Lesson page would read a closed
+          // database. Its Statistics button is checked by manual test AG-M01.
+          guiStatistics.ViewStatistics.display(stage, curator, aliceLesson);
+          assertTrue(button("stats-save").isDisabled());
+          assertTrue(button("stats-share").isDisabled());
+          button("stats-compute").fire();
+          assertEquals("1", ((Label) root().lookup("#stats-attempts")).getText());
+          assertEquals("2 h", ((Label) root().lookup("#stats-mean")).getText());
+          assertEquals("2.5 h", ((Label) root().lookup("#stats-total-effort")).getText());
+          @SuppressWarnings("unchecked")
+          var members =
+              (TableView<LessonStatistics.MemberHours>) root().lookup("#stats-members");
+          assertEquals("Kanish Garg", members.getItems().get(0).name());
+          assertFalse(button("stats-save").isDisabled());
+          capture("Statistics_computed.png");
+          button("stats-same-category").fire();
+          assertTrue(button("stats-save").isDisabled());
+          button("stats-compute").fire();
+          assertEquals("2", ((Label) root().lookup("#stats-lessons")).getText());
+          assertEquals("1", ((Label) root().lookup("#stats-attempts")).getText());
+          button("stats-only-this").fire();
+          button("stats-compute").fire();
+          button("stats-save").fire();
+          assertTrue(status().contains("hidden"));
+          assertFalse(db.getSavedLessonStatistics(aliceLesson).visible());
+          button("stats-share").fire();
+          assertTrue(db.getSavedLessonStatistics(aliceLesson).visible());
+          assertTrue(button("stats-share").isDisabled());
+          capture("Statistics_shared.png");
+          login("alice");
+          assertEquals(1, db.getSharedLessonStatistics(aliceLesson).attempts());
+          login("carol");
+          guiStatistics.ViewStatistics.display(stage, curator, aliceLesson);
+          assertTrue(
+              ((Label) root().lookup("#stats-saved-state")).getText().contains("SHARED"));
+          button("stats-hide").fire();
+          login("alice");
+          assertNull(db.getSharedLessonStatistics(aliceLesson));
+          login("vera");
+          button("stats-compute").fire();
+          assertTrue(status().contains("Curator"));
+          stage.close();
+        });
+  }
+
   private void capture(String name) throws Exception {
     var png = root().snapshot(null, null);
     BufferedImage image =

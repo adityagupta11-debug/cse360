@@ -77,6 +77,7 @@ public class Database {
 	private Connection connection = null;		// Singleton to access the database 
 	private LessonStore lessonStore; // VG01-09: shares this connection and authenticated identity
 	private Tp3LessonServices tp3Services;
+	private StatisticsServices statisticsServices;	// A.G. (545): TP3 Curator statistics
 	private LessonLockManager lockManager;	// J.L. HW3 prototype: Curator locks with a history
 	private Statement statement = null;			// The H2 Statement is used to construct queries
 	
@@ -144,6 +145,9 @@ public class Database {
             // checked against the same signed-in user as every other lesson operation
             lockManager = new LessonLockManager(connection, () -> authenticatedUserId);
             tp3Services = new Tp3LessonServices(connection, () -> authenticatedUserId);
+            // A.G. (545): reuses KAN-31's Curator check so both features apply one role rule
+            statisticsServices = new StatisticsServices(connection, tp3Services::curator,
+                    () -> authenticatedUserId);
 			removeExpiredInvitations();	// Purge any invitations whose deadline has passed
 		} catch (ClassNotFoundException e) {
 			throw new SQLException("H2 JDBC driver is missing", e);
@@ -1909,6 +1913,125 @@ public class Database {
     public synchronized String getCuratorNotes(int lessonId) throws SQLException {
         return lessonStore.curatorNotes(lessonId);
     }
+
+
+	/*-*******************************************************************************************
+
+	TP3 Curator statistics (backlog item 6, Statistics user stories ST1-ST4 in STATISTICS.md).
+	A.G. (agupt545).  These delegate to StatisticsServices, which rechecks the stored role on
+	every call.
+
+	 */
+
+	/*******
+	 * <p> Method: LessonStatistics computeLessonStatistics(Collection&lt;Integer&gt; lessonIds)
+	 * </p>
+	 *
+	 * <p> Description: ST1/ST3.  Combines the time and effort of the selected lessons'
+	 * experiences: attempt count, mean, median, minimum and maximum duration, total effort, mean
+	 * effort per attempt, and each member's hours.  Nothing is saved.  Curator only.</p>
+	 *
+	 * <p> Tested by StatisticsFeatureTest.teamM04MergedStatistics,
+	 * deselectingALessonRecomputes and onlyCuratorsMayUseStatistics. </p>
+	 *
+	 * @param lessonIds the lessons to combine (1 to 100, each must exist)
+	 *
+	 * @return the computed statistics, including Curator-only member hours
+	 *
+	 * @throws SQLException on a database failure
+	 * @throws SecurityException if the caller is not a signed-in Curator
+	 * @throws IllegalArgumentException if the selection is empty, too large, or names a missing
+	 *         lesson
+	 */
+	public synchronized entityClasses.LessonStatistics computeLessonStatistics(
+			java.util.Collection<Integer> lessonIds) throws SQLException {
+		return statisticsServices.compute(lessonIds);
+	}
+
+	/*******
+	 * <p> Method: SharedStatistics saveLessonStatistics(int lessonId,
+	 * Collection&lt;Integer&gt; lessonIds) </p>
+	 *
+	 * <p> Description: ST1/ST2.  Recomputes the statistics from storage and saves the
+	 * aggregate snapshot against lessonId.  Statistics start hidden from the contributor; a
+	 * later save keeps the visibility already chosen.  Curator only.</p>
+	 *
+	 * <p> Tested by StatisticsFeatureTest.savedStatisticsStartHidden and
+	 * resavingKeepsVisibilityAndReplacesNumbers. </p>
+	 *
+	 * @param lessonId the lesson the statistics describe (must be in lessonIds)
+	 * @param lessonIds the lessons to combine
+	 *
+	 * @return the saved snapshot, as the Curator sees it
+	 *
+	 * @throws SQLException on a database failure; nothing is saved
+	 */
+	public synchronized entityClasses.SharedStatistics saveLessonStatistics(int lessonId,
+			java.util.Collection<Integer> lessonIds) throws SQLException {
+		return statisticsServices.save(lessonId, lessonIds);
+	}
+
+	/*******
+	 * <p> Method: SharedStatistics setLessonStatisticsVisible(int lessonId, boolean visible)
+	 * </p>
+	 *
+	 * <p> Description: ST2.  Shares a lesson's saved statistics with its contributor, or hides
+	 * them.  Curator only; statistics must have been saved first.</p>
+	 *
+	 * <p> Tested by StatisticsFeatureTest.visibilityFollowsCurator and cannotShareBeforeSaving.
+	 * </p>
+	 *
+	 * @param lessonId the lesson
+	 * @param visible true to share, false to hide
+	 *
+	 * @return the snapshot with its new visibility
+	 *
+	 * @throws SQLException on a database failure
+	 */
+	public synchronized entityClasses.SharedStatistics setLessonStatisticsVisible(int lessonId,
+			boolean visible) throws SQLException {
+		return statisticsServices.setVisible(lessonId, visible);
+	}
+
+	/*******
+	 * <p> Method: SharedStatistics getSavedLessonStatistics(int lessonId) </p>
+	 *
+	 * <p> Description: ST2.  The Curator's view of a lesson's saved statistics, or null if none
+	 * have been saved.  Curator only.</p>
+	 *
+	 * <p> Tested by StatisticsFeatureTest.savedStatisticsStartHidden. </p>
+	 *
+	 * @param lessonId the lesson
+	 *
+	 * @return the snapshot, or null
+	 *
+	 * @throws SQLException on a database failure
+	 */
+	public synchronized entityClasses.SharedStatistics getSavedLessonStatistics(int lessonId)
+			throws SQLException {
+		return statisticsServices.saved(lessonId);
+	}
+
+	/*******
+	 * <p> Method: SharedStatistics getSharedLessonStatistics(int lessonId) </p>
+	 *
+	 * <p> Description: ST4.  The statistics the signed-in contributor may see for their own
+	 * lesson, without member hours, the combined lesson IDs, or the Curator's name.  Returns
+	 * null when the statistics are hidden, missing, or the lesson is not the caller's.</p>
+	 *
+	 * <p> Tested by StatisticsFeatureTest.visibilityFollowsCurator,
+	 * otherContributorsNeverSeeStatistics and contributorProjectionHidesCuratorData. </p>
+	 *
+	 * @param lessonId the contributor's lesson
+	 *
+	 * @return the visible statistics, or null
+	 *
+	 * @throws SQLException on a database failure
+	 */
+	public synchronized entityClasses.SharedStatistics getSharedLessonStatistics(int lessonId)
+			throws SQLException {
+		return statisticsServices.shared(lessonId);
+	}
 
 
 	// Attribute getters for the current user

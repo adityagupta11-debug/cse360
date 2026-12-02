@@ -20,4 +20,16 @@ public final class ModelLessonDetails {
   public LessonGateway.Lesson load(long id) throws Exception {
     return gateway.read(id);
   }
+
+  /**
+   * A.G. (545) TP3 Statistics ST4: the statistics a Curator shared for this lesson, or null.
+   * Tested by StatisticsFeatureTest.visibilityFollowsCurator.
+   *
+   * @param id the contributor's lesson
+   * @return the shared statistics, or null
+   * @throws Exception if the backend cannot be read
+   */
+  public entityClasses.SharedStatistics statistics(long id) throws Exception {
+    return gateway.statistics(id);
+  }
 }

@@ -26,6 +26,14 @@ public final class ControllerLessonDetails {
       view.populate(model.load(view.id));
     } catch (Exception e) {
       WindowLayout.failure(view.status, e);
+      return;
+    }
+    // A.G. (545) TP3 Statistics ST4: loaded separately so a statistics failure can never hide
+    // the lesson itself; the lesson stays usable and the statistics are simply not shown.
+    try {
+      view.showStatistics(model.statistics(view.id));
+    } catch (Exception e) {
+      view.showStatistics(null);
     }
   }
 }

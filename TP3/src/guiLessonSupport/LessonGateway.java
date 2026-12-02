@@ -78,4 +78,18 @@ public interface LessonGateway {
 
   /** Persist a real linked experience and return its stored identity. */
   long addExperience(long lessonId, Experience experience) throws Exception;
+
+  /**
+   * A.G. (545) TP3 Statistics, story ST4: the statistics a Curator has shared for this
+   * contributor's lesson, or null when none are shared. The default returns null so test
+   * gateways and backends without the statistics feature show no statistics rather than
+   * failing. Tested by StatisticsFeatureTest.visibilityFollowsCurator.
+   *
+   * @param lessonId the contributor's lesson
+   * @return the shared, contributor-safe statistics, or null
+   * @throws Exception if the backend cannot be read
+   */
+  default entityClasses.SharedStatistics statistics(long lessonId) throws Exception {
+    return null;
+  }
 }
