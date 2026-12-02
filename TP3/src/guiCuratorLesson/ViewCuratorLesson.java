@@ -265,6 +265,12 @@ public class ViewCuratorLesson {
         refineWording.setOnAction(event -> guiRefinement.ViewRefinement.display(theStage, theUser, theLessonId));
         theRootPane.getChildren().add(refineWording);
 
+        Button searchTerms = new Button("Search terms");
+        searchTerms.setId("curator-search-terms");
+        setupButtonUI(searchTerms, 125, 555, bottomY, false);
+        searchTerms.setOnAction(event -> guiSearchTerms.ViewSearchTerms.display(theStage, theUser, theLessonId));
+        theRootPane.getChildren().add(searchTerms);
+
 		// The cards are added first so they are drawn behind the widgets placed on them
 		theRootPane.getChildren().addAll(
 			label_Breadcrumb, label_PageTitle, label_Details,
