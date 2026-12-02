@@ -1,0 +1,72 @@
+[
+  {
+    "id": "AG515-M01",
+    "name": "Open Search terms from a lesson and go back",
+    "owner": "Aditya (515)",
+    "requirement": "Curator navigation to the Search terms page",
+    "why_manual": "The Search terms button lives on the Curator Lesson page. ControllerCuratorLesson stores the first database it sees in a static field. If a JUnit window test opened that page, it would lock the page to one test database and break every window test that runs after it. Because of that, SearchTermWindowTest opens the Search terms page directly, and we check this navigation by hand in the running app.",
+    "purpose": "That the Search terms button opens the page for the lesson you are looking at, that the page shows that lesson's saved terms, and that Back takes you to the same lesson.",
+    "preconditions": "The demo is running, and nobody has saved search terms through the Search terms page yet.",
+    "steps": "1. Log in as curator.\n2. On Curator Home, select JavaFX launch configuration and choose Open lesson.\n3. Choose Search terms.\n4. Choose Back.\n5. Choose Back to all lessons, select Resolve merge conflicts early, choose Open lesson, then choose Search terms.",
+    "input": "The username curator with the demo password, plus the two lesson selections.",
+    "expected": "After step 3: the Search terms page shows \"Lesson: JavaFX launch configuration (Tools and Setup)\", Saved search terms lists \"startup modulepath launch setup\", and Discard suggestions is disabled.\nAfter step 4: the Curator Lesson page for JavaFX launch configuration is shown, with its Refine wording and Search terms buttons.\nAfter step 5: the page shows \"Lesson: Resolve merge conflicts early (Teamwork)\" and the list says \"No search terms are saved for this lesson yet.\"",
+    "pass_fail": "Pass if each Search terms page names the lesson that was opened and Back goes to that same lesson. Fail if a page shows a different lesson or an error, or if Back opens any other page.",
+    "automated_or_dependency": "SearchTermWindowTest covers the Search terms page itself. Only the navigation to and from the Curator Lesson page is checked by hand."
+  },
+  {
+    "id": "AG515-M02",
+    "name": "Copy the AI prompt into a real AI tool",
+    "owner": "Aditya (515)",
+    "requirement": "Prompt for an outside AI tool",
+    "why_manual": "Copy AI prompt puts text on the computer's clipboard so it can be used in an AI tool outside the app. JUnit checks the text of the prompt, but it can't check the real system clipboard, and it can't tell whether a real AI tool accepts the prompt and gives back something usable.",
+    "purpose": "That the copied prompt holds only the lesson's public text and saved terms, never the Curator's private note, and that a real AI tool can answer it.",
+    "preconditions": "AG515-M01 passed. The tester has access to the team's AI tool (for example, ChatGPT) and a plain text editor.",
+    "steps": "1. As curator, open the Search terms page for JavaFX launch configuration.\n2. Choose Copy AI prompt.\n3. Paste into a plain text editor and read through the whole prompt.\n4. Paste the same prompt into the team's AI tool and send it. Copy the tool's answer and save it for AG515-M03.",
+    "input": "The Copy AI prompt click and the team's AI tool.",
+    "expected": "The status says \"Prompt copied. Paste it into your AI tool, then paste the answer below and name the tool.\"\nThe pasted prompt begins \"You help a course's instructional team make lessons learned easier to find.\" and ends with \"Lesson data:\" followed by JSON holding the lesson's title, category, situation, lessonText and existingSearchTerms [\"startup modulepath launch setup\"].\nThe prompt does not contain \"Private instructional note\".\nThe AI tool answers with a list of search terms, usually as {\"terms\": [...]}.",
+    "pass_fail": "Pass if the full prompt pastes, matches the expected content, has no private note, and the AI tool returns search terms. Fail if the clipboard is empty, the prompt is cut off, the private note shows up, or the tool can't use the prompt.",
+    "automated_or_dependency": "SearchTermPromptTest.promptHasOnlyPublicLessonText and SearchTermPromptTest.promptListsCurrentTermsAndRules check the prompt text."
+  },
+  {
+    "id": "AG515-M03",
+    "name": "Review genuine AI terms, save them, and search as a Viewer",
+    "owner": "Aditya (515)",
+    "requirement": "Curator review before save and Viewer search (replaces TEAM-M06)",
+    "why_manual": "A real AI answer changes every time, and only a person can judge whether a suggested term is something a student would actually type. The JUnit tests use a fixed answer that is clearly labeled as a fixture, not a live AI model. This test uses a real answer and both the Curator and Viewer accounts in the running app.",
+    "purpose": "That nothing gets saved until Save is chosen, that the Curator can keep, reject and fix suggestions, and that only the kept terms let a Viewer find the lesson.",
+    "preconditions": "AG515-M02 passed and you still have its AI answer.",
+    "steps": "1. On the Search terms page for JavaFX launch configuration, paste the whole AI answer into AI answer.\n2. In AI tool used for the pasted answer, type the tool and model, for example ChatGPT (GPT-4o), and choose Review pasted terms.\n3. Choose Back, then Search terms, to confirm nothing was saved. Then repeat steps 1 and 2.\n4. In the review list, leave one relevant term checked (T1). Uncheck one single-word term that doesn't appear in either demo lesson (T2). Uncheck a third term (T3), type a corrected version of it in the Add term box, and choose Add term.\n5. Choose Save search terms.\n6. Choose Logout and log in as viewer. Search for T1, then the corrected T3, then T2, choosing Clear search between each search.",
+    "input": "The real AI answer, the tool name, and the T1, T2, T3 and corrected T3 you picked. Write all of them down.",
+    "expected": "After step 2: the status says \"N new terms suggested. Review them, then Save or Discard.\" The review line begins \"Source: Pasted from: ChatGPT (GPT-4o).\" New terms start checked. A term that is already in the lesson text is marked \"(already in the lesson text)\" and starts unchecked. Terms show in lower case, and terms that break the rules (for example, longer than 50 characters) are left out.\nAfter step 3: Saved search terms still lists only \"startup modulepath launch setup\".\nAfter Add term in step 4: the status says Added \"<corrected T3>\". Choose Save search terms to keep it.\nAfter step 5: the status says \"Search terms saved. Viewers can now find this lesson with them.\" Saved search terms lists the original phrase, the corrected T3, T1 and every other term left checked, but not T2 or the original T3. The review list is empty.\nAfter step 6: T1 and the corrected T3 each list JavaFX launch configuration. T2 shows \"No matching lessons. Clear the search to see all lessons.\"",
+    "pass_fail": "Pass if every expected result holds and each kept term is a reasonable way to look for this lesson. Fail if anything is saved before step 5, an unchecked term gets saved, a kept term doesn't find the lesson, or T2 finds it.",
+    "automated_or_dependency": "SearchTermWindowTest.curatorReviewsAndSavesSuggestedTerms, SearchTermFeatureTest.proposalDoesNotChangeSavedTerms and SearchTermFeatureTest.savedTermsAreSearchableByViewers check the same flow with a fixed answer."
+  },
+  {
+    "id": "AG515-M04",
+    "name": "Generate terms with a local Ollama model",
+    "owner": "Aditya (515)",
+    "requirement": "Optional local AI and its failure handling",
+    "why_manual": "This path needs Ollama and a downloaded model on the tester's computer. The JUnit tests use a stub server inside the test or a fixed provider, so none of them runs a real model or shows whether the window stays usable while a real model is working.",
+    "purpose": "That Generate with local AI is only offered when a model is configured, that a stopped service gives a clear error and changes nothing, that a real model's suggestions go through the same review, and that the window stays responsive.",
+    "preconditions": "Ollama is installed from ollama.com and a model is downloaded, for example with ollama pull llama3.2. Use the model's exact name in the steps below.",
+    "steps": "1. Start the demo normally, log in as curator, open the Search terms page for JavaFX launch configuration, then quit.\n2. Make sure Ollama is not running. Start the demo with the model named: TP3_OLLAMA_MODEL=llama3.2 python3 dev.py demo (in Windows PowerShell: $env:TP3_OLLAMA_MODEL='llama3.2'; python dev.py demo). Open the same page and choose Generate with local AI.\n3. Start Ollama (open the Ollama app or run ollama serve) and choose Generate with local AI again. While it runs, move and resize the window.\n4. When the suggestions show up, choose Discard suggestions.",
+    "input": "The model name in TP3_OLLAMA_MODEL, with Ollama stopped in step 2 and running in step 3.",
+    "expected": "After step 1: Generate with local AI is disabled and the review area says \"Copy the prompt into your team's AI tool and paste its answer above. Local generation needs an installed Ollama model named in TP3_OLLAMA_MODEL.\"\nAfter step 2: the review area says \"Local AI is configured. You can also paste an answer from another AI tool.\" Choosing Generate ends with the error \"The local AI service is not running. Start Ollama with the configured model, or paste an answer from your AI tool.\" The saved terms do not change.\nAfter step 3: while the model works, the page's AI, Save, Add term and Remove selected buttons are disabled, but the window can still be moved and resized. Then the status says \"N new terms suggested. Review them, then Save or Discard.\" and the review line begins \"Source: Ollama local model: llama3.2.\"\nAfter step 4: the status says \"Suggestions discarded. The saved search terms did not change.\" and the saved list is unchanged.",
+    "pass_fail": "Pass if every expected result holds. Fail if Generate is offered without a configured model, the stopped service gives no clear error, the window freezes while the model works, or any term is saved without choosing Save.",
+    "automated_or_dependency": "OllamaSearchTermProviderTest uses a stub HTTP server. SearchTermFeatureTest.providerSuggestionsBecomePendingReview and SearchTermFeatureTest.providerFailureChangesNothing use a fixed provider."
+  },
+  {
+    "id": "AG515-M05",
+    "name": "Layout, keyboard use and a small window",
+    "owner": "Aditya (515)",
+    "requirement": "Readable and usable Search terms page",
+    "why_manual": "Whether text is readable, whether anything overlaps, and whether every control can be reached are visual judgments. JUnit assertions can't make them.",
+    "purpose": "That the page is usable at its normal size, in a smaller window, and with only the keyboard.",
+    "preconditions": "You need an AI answer with at least 12 terms. If the earlier answer had fewer, ask the AI tool for 12 terms.",
+    "steps": "1. Open the Search terms page for JavaFX launch configuration at the normal window size.\n2. Paste the AI answer, name the tool, and choose Review pasted terms.\n3. Without using the mouse, use Tab and Shift+Tab to move through every field, button and suggestion. Use Space to uncheck and recheck a suggestion.\n4. Resize the window to about 740 by 600 pixels and scroll to Save search terms and Discard suggestions.\n5. Choose Discard suggestions.",
+    "input": "Only the keyboard in step 3, and the smaller window in step 4.",
+    "expected": "Every field, button and suggestion can be reached with the keyboard, and the focused control is always visible.\nThe lesson line, the note, the labels, the suggestions and the status message are readable and not cut off.\nIn the small window the page scrolls up and down, and Save search terms and Discard suggestions can still be reached.\nAfter step 5 the saved terms are unchanged.",
+    "pass_fail": "Pass if every expected result holds. Fail if any control can't be reached with the keyboard, any text is cut off with no way to scroll to it, or a button can't be reached.",
+    "automated_or_dependency": "None. JUnit checks behavior, not appearance."
+  }
+]
