@@ -1,0 +1,39 @@
+// Class diagram for the TP3 Curator statistics feature (Aditya Gupta, agupt545).
+// Render: dot -Tpng statistics-classes.dot -o statistics-classes.png
+digraph Statistics {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.5, ranksep=0.6, label="TP3 Curator Statistics - class diagram (representative members)", labelloc=t, fontsize=16];
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#ffffff", color="#57606a"];
+  edge [fontname="Helvetica", fontsize=9, color="#57606a"];
+
+  View [label="{«boundary»\nViewStatistics|- checked : Map\<Integer,BooleanProperty\>\l- members : TableView\<MemberHours\>\l|+ display(Stage, User, int)\l~ populate(Page, Runnable)\l~ showResults(LessonStatistics)\l~ showSaved(SharedStatistics)\l~ clearResults(String)\l}"];
+  Controller [label="{«control»\nControllerStatistics|- lastComputed : List\<Integer\>\l|+ load()\l+ compute()\l+ save()\l+ share(boolean)\l~ selectionChanged()\l}"];
+  Model [label="{ModelStatistics|+ load(int) : Page\l+ compute(Collection\<Integer\>) : LessonStatistics\l+ save(int, Collection\<Integer\>) : SharedStatistics\l+ share(int, boolean) : SharedStatistics\l}"];
+  DB [label="{«facade»\nDatabase|+ computeLessonStatistics(..)\l+ saveLessonStatistics(..)\l+ setLessonStatisticsVisible(..)\l+ getSavedLessonStatistics(int)\l+ getSharedLessonStatistics(int)\l}"];
+  Svc [label="{StatisticsServices|MAX_LESSONS = 100\l|~ compute(..) : LessonStatistics\l~ save(int, ..) : SharedStatistics\l~ setVisible(int, boolean)\l~ saved(int) / shared(int)\l- attempts(ids) : List\<StatisticsAttempt\>\l- validate(ids)\l}"];
+  Stats [label="{«entity»\nLessonStatistics|attempts, total/mean/median/min/max duration\ltotalEffort, meanEffortPerAttempt\l|+ compute(ids, attempts)$ : LessonStatistics\l+ toShared(..) : SharedStatistics\l+ format(BigDecimal)$ : String\l}"];
+  Member [label="{«entity»\nMemberHours|name, attempts, totalHours,\lmeanHours, sharePercent\l}"];
+  Entry [label="{«entity»\nEntry|lessonId, lessonTitle,\lexperienceId, hours\l}"];
+  Attempt [label="{«entity»\nStatisticsAttempt|experienceId, lessonId, lessonTitle,\ldurationHours, efforts\l}"];
+  Shared [label="{«entity»\nSharedStatistics|aggregates, visible, savedBy, savedAt\l|+ forContributor() : SharedStatistics\l+ summary() : String\l}"];
+  Gateway [label="{«interface»\nLessonGateway|+ statistics(long) : SharedStatistics\l(default: null)\l}"];
+  Repo [label="{CurrentRepoGateway|+ statistics(long)\l}"];
+  Details [label="{«boundary»\nViewLessonDetails\n(Contributor)|~ showStatistics(SharedStatistics)\l}"];
+  CurLesson [label="{«boundary»\nViewCuratorLesson|Statistics button\l}"];
+  Tables [shape=note, fillcolor="#f6f8fa", label="lessonStatisticsDB (new, cascades)\nlessonCuratorDB.summaryVisible / aggregateSummary (VG09)\nlessonExperienceDB, lessonEffortDB (read only)"];
+
+  CurLesson -> View [label="opens"];
+  View -> Controller [label="actions"];
+  Controller -> View [label="updates"];
+  Controller -> Model;
+  Model -> DB;
+  DB -> Svc [label="delegates"];
+  Svc -> Tables [style=dashed, label="SQL"];
+  Svc -> Attempt [label="reads"];
+  Svc -> Stats [label="compute()"];
+  Stats -> Member [arrowtail=diamond, dir=back, label="0..*"];
+  Member -> Entry [arrowtail=diamond, dir=back, label="1..*"];
+  Stats -> Shared [label="toShared()"];
+  Details -> Gateway [label="via ModelLessonDetails"];
+  Repo -> Gateway [arrowhead=empty, style=dashed];
+  Repo -> DB [label="getSharedLessonStatistics"];
+}

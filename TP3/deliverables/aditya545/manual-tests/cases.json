@@ -1,0 +1,79 @@
+[
+ {
+  "id": "AG-M01",
+  "name": "Open Statistics from a Curator lesson",
+  "owner": "Aditya (545)",
+  "requirement": "ST1 entry point and page usability",
+  "preconditions": "Delete data/TP3Demo.mv.db if it exists, run python dev.py demo and sign in as curator (DemoPass1!). Open 'JavaFX launch configuration' from Curator Home.",
+  "steps": "Find the Statistics button at the right end of the bottom row and press it. Read the introduction and the lesson heading. Use Tab and Shift+Tab to reach every check box and button. Resize the window to 740x600 and scroll to the Save and share section. Press Back.",
+  "expected": "The Lesson statistics page opens for the JavaFX lesson and states that 3 lessons share Tools and Setup. Only the JavaFX lesson is checked. Every control can be reached with the keyboard and remains readable when the window is small. Save, Share and Hide are disabled. Back returns to the same Curator Lesson page.",
+  "why_manual": "Button placement, wording, focus order and small-window layout need a person to judge.",
+  "automated_or_dependency": "Tp3WindowTests.curatorStatisticsWorkflow opens the page; StatisticsFeatureTest.modelListsSameCategoryFirst checks the list."
+ },
+ {
+  "id": "AG-M02",
+  "name": "Combine same-category lessons with realistic data",
+  "owner": "Aditya (545)",
+  "requirement": "ST1 merged time and effort",
+  "preconditions": "AG-M01 page open on the demo database.",
+  "steps": "Choose Select same category, then Compute statistics. Read each number in Results. Clear the check box for 'Install the H2 driver before the first build' and read the message. Compute again and read the numbers.",
+  "expected": "All three lessons: 5 attempts, 3 lessons, average 1.8 h, median 1.5 h, shortest 0.75 h, longest 3 h, total elapsed 9 h, total effort 10 h, 2 h per attempt. After clearing the H2 lesson the results disappear, Save is disabled, and the status asks for a new computation. The recomputed results are 3 attempts, 2 lessons, average 1.75 h, shortest 1.25 h, longest 2.5 h, total effort 5.75 h.",
+  "why_manual": "Confirms that the labels and the definitions line make the denominators clear to a reader.",
+  "automated_or_dependency": "LessonStatisticsTest.teamM04Arithmetic; StatisticsFeatureTest.teamM04MergedStatistics and deselectingALessonRecomputes; StatisticsDemoData Javadoc lists the expected values."
+ },
+ {
+  "id": "AG-M03",
+  "name": "Review each member's hours",
+  "owner": "Aditya (545)",
+  "requirement": "ST3 Curator review of member hours",
+  "preconditions": "AG-M02 with all three Tools and Setup lessons computed.",
+  "steps": "Read the Member hours table. Select Aditya Gupta and read the recorded hours below it. Sign in as bob in a second run and open 'Install the H2 driver before the first build', then its experiences, and compare.",
+  "expected": "Members are listed largest total first: Aditya Gupta and Vishwam 2.75 h, Joshua Luther 2.5 h, Kanish Garg 2 h; each took part in 2 attempts. Aditya Gupta's two entries are 1.5 h on the H2 lesson and 1.25 h on the JavaFX lesson, matching the saved experiences. The table is labelled Curators only.",
+  "why_manual": "A person checks that a Curator can trace a total back to the original experiences.",
+  "automated_or_dependency": "StatisticsFeatureTest.memberHoursMatchSavedRows and LessonStatisticsTest.memberMeanUsesTheirOwnAttempts."
+ },
+ {
+  "id": "AG-M04",
+  "name": "Save, share and hide for the contributor",
+  "owner": "Aditya (545)",
+  "requirement": "ST2 visibility control and ST4 contributor view",
+  "preconditions": "AG-M02 results for all three lessons on screen.",
+  "steps": "Choose Save statistics and read the saved-state line. Log out, sign in as alice, open My Lessons and view 'JavaFX launch configuration'. Sign in as curator, open the Statistics page again and choose Share with contributor. Repeat alice's check. Sign in as bob and view 'Install the H2 driver before the first build'. Sign in as viewer and open the JavaFX lesson. Finally choose Hide from contributor as curator and repeat alice's check.",
+  "expected": "After Save: HIDDEN, and alice sees no statistics. After Share: SHARED, and alice sees a Curator statistics section with 5 attempts across 3 similar lessons, the averages and the calculation date, and no member names or Curator name. bob sees no statistics on his lesson. The Viewer page shows only its existing totals. After Hide, alice no longer sees the section.",
+  "why_manual": "Checks the wording and placement of the statistics for each role, and that the visibility state is understandable.",
+  "automated_or_dependency": "StatisticsFeatureTest.savedStatisticsStartHidden, visibilityFollowsCurator, otherContributorsNeverSeeStatistics, contributorProjectionHidesCuratorData and viewerPrivacyUnchanged."
+ },
+ {
+  "id": "AG-M05",
+  "name": "Refused and recoverable actions",
+  "owner": "Aditya (545)",
+  "requirement": "ST1/ST2 error handling",
+  "preconditions": "Curator on the Statistics page of 'Resolve merge conflicts early' (Teamwork, no experiences).",
+  "steps": "Compute statistics. Read the result and the Save button. Check another lesson without computing, then try Save. In a second session remove the Curator role from curator as an Admin, then press Compute statistics on the open page.",
+  "expected": "With no experiences the page says there is nothing to save and Save stays disabled. Share and Hide stay disabled while nothing is saved. A changed selection disables Save until Compute. After the role is removed Compute shows 'Sign in with an active Curator account.' and nothing changes; the selection is kept.",
+  "why_manual": "A person judges whether each message explains how to recover.",
+  "automated_or_dependency": "StatisticsFeatureTest.saveMustIncludeTheLesson, cannotShareBeforeSaving, revokedCuratorIsRefused; Tp3WindowTests.curatorStatisticsWorkflow."
+ },
+ {
+  "id": "TEAM-M04",
+  "name": "Statistics arithmetic (owner confirmation)",
+  "owner": "Aditya (545)",
+  "requirement": "Merge time and effort",
+  "preconditions": "Use two same-kind lessons with three experiences: durations 2, 4, 6 hours; participant effort A=1,2,3 and B=1,2,3.",
+  "steps": "Select both lessons and generate merged statistics. Read the attempt count, mean/min/max duration and per-member effort. Deselect one lesson and recompute.",
+  "expected": "For both lessons: attempts 3, duration mean 4, median 4, minimum 2, maximum 6. Each member has total effort 6 and mean effort 2 per attempt. Denominator: a member's mean divides by the attempts that list that member; effort per attempt divides total effort by all attempts. No duplicate counting.",
+  "why_manual": "Confirms labels and denominators convey statistically useful information.",
+  "automated_or_dependency": "Implemented. LessonStatisticsTest.teamM04Arithmetic and StatisticsFeatureTest.teamM04MergedStatistics use exactly this data."
+ },
+ {
+  "id": "TEAM-M05",
+  "name": "Statistics visibility and hours (owner confirmation)",
+  "owner": "Aditya (545)",
+  "requirement": "Contributor visibility and effort review",
+  "preconditions": "Use merged statistics and a Contributor-owned lesson.",
+  "steps": "Read statistics as the Contributor before publication. Publish as Curator; read again. Hide them and repeat. Inspect individual member hours as Curator.",
+  "expected": "Curator-added statistics start hidden and follow the visibility control. Individual hours agree with saved experience rows. Viewer privacy still holds.",
+  "why_manual": "Checks comprehensible visibility state and correct role-specific presentation.",
+  "automated_or_dependency": "Implemented. Executed as AG-M03 and AG-M04 on the demo data; StatisticsFeatureTest covers the stored outcomes."
+ }
+]
