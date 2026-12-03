@@ -1,0 +1,2520 @@
+[project]\src\module-info.java:1: warning: [module] module name component FoundationsF26 should avoid terminal digits
+module FoundationsF26 {
+       ^
+1 warning
+Application compiled successfully.
+VG01_NoSessionCreateRejected | PASS
+VG01_CreateOwnValid | PASS
+VG01_UntrustedFlagsIgnored | PASS
+VG01_InvalidCreateChangesNothing | PASS
+VG01_ForgedOwnerRejected | PASS
+VG02_OwnReadVisible | PASS
+VG02_ForeignReadHidden | PASS
+VG02_ForeignOwnerListHidden | PASS
+VG02_AllListCannotBypassScope | PASS
+VG02_CacheDoesNotChangeActor | PASS
+VG02_ForgedActingUserRejected | PASS
+VG02_ForeignUpdateRejected | PASS
+VG02_ForeignDeleteRejected | PASS
+VG03_ContributorCannotSetLocks | PASS
+VG02_LogoutHidesReads | PASS
+VG02_LogoutRejectsUpdate | PASS
+VG04_LogoutRejectsDelete | PASS
+VG02_RevokedRoleHidesReads | PASS
+VG02_RevokedRoleRejectsWrite | PASS
+VG03_Title_LockStored | PASS
+VG03_Title_ChangedLockedFieldRejected | PASS
+VG04_Title_LockBlocksDeletion | PASS
+VG03_Title_UnchangedLockedFieldAllowsOtherEdit | PASS
+VG03_Category_LockStored | PASS
+VG03_Category_ChangedLockedFieldRejected | PASS
+VG04_Category_LockBlocksDeletion | PASS
+VG03_Category_UnchangedLockedFieldAllowsOtherEdit | PASS
+VG03_Situation_LockStored | PASS
+VG03_Situation_ChangedLockedFieldRejected | PASS
+VG04_Situation_LockBlocksDeletion | PASS
+VG03_Situation_UnchangedLockedFieldAllowsOtherEdit | PASS
+VG03_Lesson_LockStored | PASS
+VG03_Lesson_ChangedLockedFieldRejected | PASS
+VG04_Lesson_LockBlocksDeletion | PASS
+VG03_Lesson_UnchangedLockedFieldAllowsOtherEdit | PASS
+VG03_WholeLockRejectsEvenUnchangedUpdate | PASS
+VG03_StaleGUIWriteRejected | PASS
+VG04_WholeLockRejectsDelete | PASS
+VG05_WholeLockRejectsExperience | PASS
+VG04_CancelDoesNotDeleteLockedLesson | PASS
+VG03_InvalidFieldNameRejected | PASS
+VG03_UnlockAllowsUpdate | PASS
+VG03_ConcurrentUpdateWaitsForRow | PASS
+VG03_ConcurrentUpdateRechecksCommittedLock | PASS
+VG03_ConcurrentDeleteWaitsForRow | PASS
+VG03_ConcurrentDeleteRechecksCommittedLock | PASS
+VG03_ConcurrentExperienceWaitsForRow | PASS
+VG03_ConcurrentExperienceRechecksCommittedLock | PASS
+VG05_CreateLinkedExperience | PASS
+VG05_ReadMemberHoursExactly | PASS
+VG05_DurationIndependentOfEffort | PASS
+VG08_ExperienceTimestampsAssigned | PASS
+VG06_InvalidCase1_RejectedWithoutWrite | PASS
+VG06_InvalidCase2_RejectedWithoutWrite | PASS
+VG06_InvalidCase3_RejectedWithoutWrite | PASS
+VG06_InvalidCase4_RejectedWithoutWrite | PASS
+VG06_InvalidCase5_RejectedWithoutWrite | PASS
+VG06_InvalidCase6_RejectedWithoutWrite | PASS
+VG06_InvalidCase7_RejectedWithoutWrite | PASS
+VG06_InvalidCase8_RejectedWithoutWrite | PASS
+VG06_InvalidCase9_RejectedWithoutWrite | PASS
+VG06_InvalidCase10_RejectedWithoutWrite | PASS
+VG06_InvalidCase11_RejectedWithoutWrite | PASS
+VG06_InvalidCase12_RejectedWithoutWrite | PASS
+VG06_InvalidCase13_RejectedWithoutWrite | PASS
+VG06_NullInputRejected | PASS
+VG05_ForeignExperienceReadRejected | PASS
+VG05_ForeignExperienceWriteRejected | PASS
+VG07_ForeignExperienceDeleteRejected | PASS
+VG07_UpdateReplacesTextAndEffort | PASS
+VG07_UpdatePreservesIdentityAuthorCreatedAt | PASS
+VG07_InvalidUpdatePreservesRecord | PASS
+VG07_CancelExperienceDeleteKeepsRecord | PASS
+VG07_MissingExperienceUpdateRejected | PASS
+VG07_InsertSQLFailureRollsBackParentRecord | PASS
+VG07_UpdateSQLFailureRestoresOldEfforts | PASS
+VG07_RecoveryAfterRollback | PASS
+VG07_DeleteExperienceRemovesOnlySelected | PASS
+VG09_CuratorCanReadOwnMetadata | PASS
+VG09_ContributorPrivateReadRejected | PASS
+VG09_ContributorPrivateWriteRejected | PASS
+VG09_CuratorEditedLessonRemainsVisible | PASS
+VG09_ProjectionContainsNoPrivateContent | PASS
+VG10_RealCapabilitiesEnabled | PASS
+VG08_LessonTimestampsAssigned | PASS
+VG10_GatewayCreatesRealExperience | PASS
+VG10_GatewayCancelPreservesLesson | PASS
+VG10_MissingLessonRejected | PASS
+VG10_OverflowIdentityRejected | PASS
+VG08_ReopenRequiresLogin | PASS
+VG08_ReopenRetainsCoreAndCuratorFlag | PASS
+VG08_ReopenRetainsExperienceAndHours | PASS
+VG08_ReopenRetainsLocks | PASS
+VG04_ReopenedLockStillEnforced | PASS
+VG04_UnlockedDeleteSucceeds | PASS
+VG04_CascadeRemovesExperiencesAndEfforts | PASS
+VG04_MissingDeleteReported | PASS
+VG08_MigrationRetainsOldCoreFields | PASS
+VG08_MigrationAddsDefaultLocksAndTimes | PASS
+VG08_MigrationEnablesExperienceStorage | PASS
+RESULT: 100 passed; 0 failed. Real session-bound file-backed H2.
+
+KG01_CreateValid | PASS
+KG01_UpdateValid | PASS
+KG05_BlankTitle | PASS
+KG05_TitleBounds | PASS
+KG05_Category | PASS
+KG05_Situation | PASS
+KG05_LessonText | PASS
+KG03_TitleLock | PASS
+KG03_CategoryLock | PASS
+KG03_SituationLock | PASS
+KG03_TextLock | PASS
+KG03_OtherEditable | PASS
+KG03_FullLock | PASS
+KG07_DeleteNo | PASS
+KG07_DeleteYes | PASS
+KG07_AnyLock | PASS
+KG02_Denied | PASS
+KG04_ValidExperience | PASS
+KG04_MissingText | PASS
+KG04_Hours | PASS
+KG04_Members | PASS
+KG08_FailedCreate | PASS
+KG08_FailedEdit | PASS
+RESULT: 23 passed; 0 failed. Test fixture only.
+
+KG01_Real_CreateAllFields | PASS
+KG02_StableSessionNotCache | PASS
+KG01_Real_UpdateFourFields | PASS
+KG03_RealLockMetadataAndTimestamps | PASS
+KG04_RealExperienceCapabilityRejectsNull | PASS
+KG02_Real_ForeignReadDenied | PASS
+KG02_Real_ForeignUpdateDenied | PASS
+KG02_Real_ForeignDeleteDenied | PASS
+KG02_Real_LogoutDenied | PASS
+KG02_Real_RoleRevokedDenied | PASS
+KG08_Real_ReopenRetainsUpdate | PASS
+KG07_Real_CancelKeeps | PASS
+KG07_Real_YesDeletes | PASS
+KG07_Real_ReopenRetainsDeletion | PASS
+RESULT: 14 passed; 0 failed. Real repository and file-backed H2.
+
+KG02_UI_HomeOnlyOwnLessons | PASS
+KG06_UI_RealHomeRoutes | PASS
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by com.sun.marlin.OffHeapArray (file:/[project]/lib/javafx-graphics.jar)
+WARNING: Please consider reporting this to the maintainers of class com.sun.marlin.OffHeapArray
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+Contributor window request failed: IllegalArgumentException
+KG05_UI_InvalidDraftPreserved | PASS
+KG01_UI_RealCreate | PASS
+KG04_UI_RealBackendEnabled | PASS
+Contributor window request failed: IllegalArgumentException
+VG10_UI_EmptyExperienceRowsRejected | PASS
+VG10_UI_ExperienceActuallyPersisted | PASS
+KG01_UI_RealEdit | PASS
+KG06_UI_BackReloadsRealHome | PASS
+KG06_UI_HomeViewWired | PASS
+KG07_UI_NoDefault | PASS
+KG07_UI_NoKeepsRealData | PASS
+KG07_UI_YesDeletesRealData | PASS
+KG06_UI_HomeEditWired | PASS
+VG10_UI_JoshuaListPreserved | PASS
+VG10_UI_JoshuaSearchWorks | PASS
+VG10_UI_ListOpensIntegratedDetail | PASS
+KG02_UI_RealLogoutClearsSession | PASS
+VG10_UI_RealStoredFieldReadOnly | PASS
+VG10_UI_RealFieldLockDisablesDelete | PASS
+VG10_UI_RealCuratorEditedFlag | PASS
+VG10_UI_RealWholeLockDisablesActions | PASS
+KG03_FIXTURE_TitleCategoryReadOnly | PASS
+KG03_FIXTURE_SituationTextReadOnly | PASS
+KG03_FIXTURE_FullLockActionsDisabled | PASS
+Contributor window request failed: IllegalArgumentException
+KG04_FIXTURE_EmptyRowsRejected | PASS
+KG04_FIXTURE_SaveDelegates | PASS
+RESULT: 27 passed; 0 failed. Real persistent app navigation plus explicitly marked model fixtures.
+
+______________________________________________________________________
+
+Lessons Learned CRUD and Input Validation Testing Automation
+______________________________________________________________________
+
+Test case: 1 (TC-01)
+Testing: A valid lesson is added successfully
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 2 (TC-01)
+Testing: The new lesson has a database ID and is owned by jsmith
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 3 (TC-01)
+Testing: All four stored fields match what was entered
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 4 (TC-02)
+Testing: An empty title is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 5 (TC-02)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Title is required."
+Observed message: "Title is required."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 6 (TC-02)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 7 (TC-02)
+Testing: A title of only spaces is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 8 (TC-02)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Title is required."
+Observed message: "Title is required."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 9 (TC-02)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 10 (TC-03)
+Testing: A 4-character title is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 11 (TC-03)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Title must be at least 5 characters."
+Observed message: "Title must be at least 5 characters."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 12 (TC-03)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 13 (TC-03)
+Testing: A 101-character title is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 14 (TC-03)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Title must be 100 characters or fewer."
+Observed message: "Title must be 100 characters or fewer."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 15 (TC-03)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 16 (TC-04)
+Testing: A 5-character title is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 17 (TC-04)
+Testing: A 100-character title is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 18 (TC-05)
+Testing: A lesson with no category selected is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 19 (TC-05)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Please select a category for this lesson."
+Observed message: "Please select a category for this lesson."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 20 (TC-05)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 21 (TC-05)
+Testing: The category "Misc" (not in the list) is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 22 (TC-05)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Please select a category for this lesson."
+Observed message: "Please select a category for this lesson."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 23 (TC-05)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 24 (TC-06)
+Testing: All 6 allowed categories are accepted and stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 25 (TC-07)
+Testing: An empty situation is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 26 (TC-07)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Describe the situation in at least 20 characters."
+Observed message: "Describe the situation in at least 20 characters."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 27 (TC-07)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 28 (TC-07)
+Testing: A 19-character situation is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 29 (TC-07)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Describe the situation in at least 20 characters."
+Observed message: "Describe the situation in at least 20 characters."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 30 (TC-07)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 31 (TC-07)
+Testing: A 2,001-character situation is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 32 (TC-07)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Situation must be 2,000 characters or fewer."
+Observed message: "Situation must be 2,000 characters or fewer."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 33 (TC-07)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 34 (TC-08)
+Testing: An empty lesson text is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 35 (TC-08)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Describe the lesson in at least 20 characters."
+Observed message: "Describe the lesson in at least 20 characters."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 36 (TC-08)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 37 (TC-08)
+Testing: A 19-character lesson text is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 38 (TC-08)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Describe the lesson in at least 20 characters."
+Observed message: "Describe the lesson in at least 20 characters."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 39 (TC-08)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 40 (TC-08)
+Testing: A 2,001-character lesson text is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 41 (TC-08)
+Testing: The error message is the one in Test Cases.pdf
+Expected message: "Lesson must be 2,000 characters or fewer."
+Observed message: "Lesson must be 2,000 characters or fewer."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 42 (TC-08)
+Testing: No lesson was stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 43 (TC-09)
+Testing: Situation and lesson text of 20 characters are accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 44 (TC-09)
+Testing: Situation and lesson text of 2,000 characters are accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 45 (TC-09)
+Testing: The 2,000-character text is read back without being cut off
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 46 (TC-10)
+Testing: jsmith's list holds exactly 3 lessons, all owned by jsmith
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 47 (TC-10)
+Testing: akim's list holds exactly 2 lessons, all owned by akim
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 48 (TC-10)
+Testing: The full list holds all 5 lessons, and its jsmith subset holds 3
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 49 (TC-11)
+Testing: A contributor with no lessons gets an empty list (not null)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 50 (TC-11)
+Testing: The empty-list message is the one in Test Cases.pdf
+Expected message: "You have not added any lessons yet."
+Observed message: "You have not added any lessons yet."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 51 (TC-12)
+Testing: All 1,000 lessons are returned in jsmith's list
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 52 (TC-13)
+Testing: Viewing a lesson returns every field and the owner
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 53 (TC-14)
+Testing: Viewing a nonexistent lesson returns no lesson
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 54 (TC-14)
+Testing: The not-found message is the one in Test Cases.pdf
+Expected message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+Observed message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 55 (TC-15)
+Testing: A valid update by the owner succeeds
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 56 (TC-15)
+Testing: The stored lesson has the new values, same ID and owner
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 57 (TC-16)
+Testing: An update with the title "Bug" is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 58 (TC-16)
+Testing: The error message names the title rule
+Expected message: "Title must be at least 5 characters."
+Observed message: "Title must be at least 5 characters."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 59 (TC-16)
+Testing: The stored title is unchanged
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 60 (TC-17)
+Testing: jsmith's update of akim's lesson is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 61 (TC-17)
+Testing: The response does not reveal another owner
+Expected message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+Observed message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 62 (TC-17)
+Testing: akim's lesson is unchanged
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 63 (TC-18)
+Testing: Updating a nonexistent lesson is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 64 (TC-18)
+Testing: The not-found message is the one in Test Cases.pdf
+Expected message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+Observed message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 65 (TC-18)
+Testing: No new lesson was created
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 66 (TC-19)
+Testing: Deleting jsmith's lesson after "Yes" succeeds
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 67 (TC-19)
+Testing: The deleted lesson is gone from the database and the list
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 68 (TC-19)
+Testing: The other lesson is unaffected
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 69 (TC-20)
+Testing: Answering "No" cancels the delete
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 70 (TC-20)
+Testing: The lesson is still in the database
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 71 (TC-21)
+Testing: jsmith's delete of akim's lesson is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 72 (TC-21)
+Testing: The response does not reveal another owner
+Expected message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+Observed message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 73 (TC-21)
+Testing: akim's lesson still exists
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 74 (TC-22)
+Testing: Deleting an already-deleted lesson is refused
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 75 (TC-22)
+Testing: The not-found message is the one in Test Cases.pdf
+Expected message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+Observed message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 76 (TC-22)
+Testing: No other lesson was affected
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 77 (TC-23)
+Testing: Lesson A is present and unchanged after reopening
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 78 (TC-23)
+Testing: Lesson B shows the updated title after reopening
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 79 (TC-23)
+Testing: Lesson C is still deleted after reopening
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Number of tests passed: 79
+Number of tests failed: 0
+
+______________________________________________________________________
+
+LessonsLearnedList Testing Automation
+______________________________________________________________________
+
+Test LT-01  [LIST-1, positive]
+Testing: loadAll returns every lesson from every contributor
+
+  Check: The list holds all 3 stored lessons
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: It includes lessons from both jsmith and akim
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-02  [LIST-1, negative]
+Testing: loadAll on an empty database gives an empty list, not null
+
+  Check: The result is a real list with no lessons
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-03  [LIST-1, negative]
+Testing: loadAll with no database fails safely
+
+  Check: An empty list is returned, with no exception
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-04  [LIST-2, positive]
+Testing: A contributor's list holds exactly their own lessons
+
+  Check: jsmith's list holds 2 lessons
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: Every lesson in it is owned by jsmith
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-05  [LIST-2, negative]
+Testing: Other contributors' lessons are never in a contributor's list
+
+  Check: akim's lesson is not in jsmith's list
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: A contributor with no lessons sees none of the 2 stored
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-06  [LIST-2, positive]
+Testing: A curator-edited lesson stays in its contributor's list
+
+  Check: The edited lesson is still in jsmith's list
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: It is still owned by jsmith
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-07  [LIST-3, positive]
+Testing: A list of 1,000 lessons is loaded completely
+
+  Check: jsmith's list holds all 1,000
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The all-lessons list holds all 1,000
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-08  [LIST-3, negative]
+Testing: A contributor with no lessons gets an empty list
+
+  Check: The list is empty but not null
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The empty-list message
+  Expected message: "You have not added any lessons yet."
+  Observed message: "You have not added any lessons yet."
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-09  [LIST-3, negative]
+Testing: A list's contents cannot be changed from outside
+
+  Check: Clearing the read-only view is refused
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: Adding null is refused
+  Expected: false   Observed: false
+  ***Success*** The check produced the expected result.
+
+  Check: The list still holds its one lesson
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-10  [LIST-4, positive]
+Testing: A valid lesson added through the list is stored in both
+
+  Check: addLesson returns SUCCESS
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The lesson is in the list with a database ID
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The lesson is in the database
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-11  [LIST-4, negative]
+Testing: An invalid lesson is stored in neither the list nor the database
+
+  Check: addLesson returns INVALID_INPUT
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The error message
+  Expected message: "Title must be at least 5 characters."
+  Observed message: "Title must be at least 5 characters."
+  ***Success*** The check produced the expected result.
+
+  Check: Neither the list nor the database gained a lesson
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-12  [LIST-5, positive]
+Testing: A valid update through the list changes both
+
+  Check: updateLesson returns SUCCESS
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The list shows the trimmed, stored title
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The database holds the same title
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-13  [LIST-5, negative]
+Testing: An invalid update changes neither the list nor the database
+
+  Check: updateLesson returns INVALID_INPUT
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The error message
+  Expected message: "Title must be at least 5 characters."
+  Observed message: "Title must be at least 5 characters."
+  ***Success*** The check produced the expected result.
+
+  Check: The list and database keep the original title
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-14  [LIST-5, negative]
+Testing: Updating another contributor's lesson is refused
+
+  Check: updateLesson hides unavailable records
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The unavailable lesson message
+  Expected message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+  Observed message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+  ***Success*** The check produced the expected result.
+
+  Check: akim's lesson is unchanged
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-15  [LIST-6, positive]
+Testing: A confirmed delete removes the lesson from both
+
+  Check: deleteLesson returns SUCCESS
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: It is gone from the list and the database
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The other lesson remains in both
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-16  [LIST-6, negative]
+Testing: Answering No cancels the delete
+
+  Check: deleteLesson returns CANCELLED
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The lesson is still in the list and the database
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-17  [LIST-6, negative]
+Testing: Deleting a lesson that no longer exists is refused
+
+  Check: The second delete returns NOT_FOUND
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The not-found message
+  Expected message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+  Observed message: "That lesson could not be found. It may have been deleted. Please refresh your list."
+  ***Success*** The check produced the expected result.
+
+  Check: The other lesson is unaffected
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-18  [LIST-7, positive]
+Testing: A keyword is found in the title, category, situation, or lesson
+
+  Check: "zebra" (title) finds only lesson 1
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: "teamwork" (category) finds only lesson 2
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: "walrus" (situation) finds only lesson 3
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: "giraffe" (lesson text) finds only lesson 4
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-19  [LIST-7, positive]
+Testing: Search ignores upper and lower case
+
+  Check: "JAVAFX" finds the lesson
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: "javafx" finds the lesson
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-20  [LIST-7, positive]
+Testing: Every keyword must match
+
+  Check: "javafx" finds both lessons
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: "javafx eclipse" finds only the Eclipse lesson
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-21  [LIST-7, negative]
+Testing: A search with no matches gives an empty list
+
+  Check: The result is empty but not null
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The no-matches message
+  Expected message: "No lessons match your search."
+  Observed message: "No lessons match your search."
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-22  [LIST-7, negative]
+Testing: A blank or missing search returns every lesson
+
+  Check: "" returns all 3
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: "   " returns all 3
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: null returns all 3
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-23  [LIST-7, positive]
+Testing: Search leaves the source list unchanged and stays within it
+
+  Check: The search finds only jsmith's Kotlin lesson
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: jsmith's list still holds both lessons
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-24  [LIST-8, positive]
+Testing: The list reports locks and curator edits
+
+  Check: A lesson with one locked field reports a lock on that field only
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: A wholly locked lesson reports every field locked
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The curator-edited lesson reports it
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-25  [LIST-8, negative]
+Testing: New and unlocked lessons report no lock
+
+  Check: A new lesson has no lock and no curator edit
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: After unlocking, the lesson reports no lock
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: Locking an unknown field is refused
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-26  [LIST-9, positive]
+Testing: Changes made through the list survive a restart
+
+  Check: The updated lesson is there with its new title
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+
+  Check: The deleted lesson is still gone
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Test LT-27  [LIST-9, negative]
+Testing: Refused changes leave nothing behind after a restart
+
+  Check: Exactly the one valid lesson is stored, unchanged
+  Expected: true   Observed: true
+  ***Success*** The check produced the expected result.
+TEST PASSED
+______________________________________________________________________
+
+Tests passed: 27    Tests failed: 0
+Checks passed: 64   Checks failed: 0
+
+PASS D01 registration does not authenticate
+PASS D02 valid admin authenticates
+PASS D03 No cancels with unchanged count
+PASS D04 missing selection
+PASS D05 self denied with multiple admins
+PASS D06 reading another user does not change actor
+PASS D07 non-admin denied
+PASS D08 non-admin cannot list deletion choices
+PASS D09 logged-out caller denied
+PASS D10 nonexistent identity
+PASS D11 Yes deletes selected member only
+PASS D12 removed account cannot authenticate
+PASS D13 deleted account fails all role logins
+PASS D14 deleted details unavailable
+PASS D15 repeat delete does not remove another account
+PASS D16 reused username has a new identity
+PASS D17 another admin may be deleted
+PASS D18 sole admin cannot self-delete
+PASS D19 deletion survives reconnect
+PASS D20 reconnect clears session
+PASS D21 failed login clears prior authorization
+PASS D22 oversize username rejected
+PASS D23 oversize password rejected
+PASS D24 null credentials rejected
+PASS D25 SQL syntax in credentials is treated as data
+PASS D26 revoked role is rechecked
+PASS D27 storage failure rolls back
+PASS D28 transaction usable after rollback
+PASS D30 admin rename keeps stable self-protection
+PASS D31 password update retains current identity
+PASS D32 new credentials authenticate after rename
+PASS D33 legacy entry rejects logged-out calls
+PASS D34 legacy entry blocks self-deletion
+PASS D35 deletion also removes OTP access
+PASS D29 concurrent cross-deletion preserves an admin
+RESULT: 35 database checks passed; 0 failed.
+
+PASS V01 no selection never asks for confirmation
+PASS V02 No preserves account
+PASS V03 Delete disabled with no selection
+PASS V04 selector is not editable text
+PASS V05 selection enables Delete
+PASS V13 teammate account details retained
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by com.sun.marlin.OffHeapArray (file:/[project]/lib/javafx-graphics.jar)
+WARNING: Please consider reporting this to the maintainers of class com.sun.marlin.OffHeapArray
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+PASS V06 exact confirmation and target
+PASS V07 Yes is not default
+PASS V08 No is default and cancel
+PASS V09 Yes removes captured selection
+PASS V10 clear selection disables Delete
+PASS V11-DELETED has useful feedback
+PASS V11-CANCELLED has useful feedback
+PASS V11-NO_SELECTION has useful feedback
+PASS V11-UNAUTHORIZED has useful feedback
+PASS V11-SELF_PROTECTED has useful feedback
+PASS V11-NOT_FOUND has useful feedback
+PASS V11-LAST_ADMIN_PROTECTED has useful feedback
+PASS V12 login theme attached
+RESULT: 19 controller/view checks passed; 0 failed.
+
+PASS I1 invitation boundary
+PASS I2 invitation boundary
+PASS I3 invitation boundary
+PASS I4 invitation boundary
+PASS I5 invitation boundary
+PASS I6 invitation boundary
+PASS I7 invitation boundary
+RESULT: 7 invitation checks passed; 0 failed.
+
+PASS P01 password entry is masked
+Upper case letter found
+At most 20 characters found
+
+Lower case letter found
+At most 20 characters found
+
+Special character found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At least 8 characters found
+At most 20 characters found
+
+Success! The password satisfies the requirements.
+PASS P02 valid input enables Finish
+PASS P03 erasing valid input disables Finish
+Upper case letter found
+At most 20 characters found
+
+Lower case letter found
+At most 20 characters found
+
+Special character found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At least 8 characters found
+At most 20 characters found
+
+Success! The password satisfies the requirements.
+*** Error *** The password may not exceed 20 characters!
+PASS P04 excessive paste clears stale valid state
+PASS P05 reopening starts empty and disabled
+Upper case letter found
+At most 20 characters found
+
+Lower case letter found
+At most 20 characters found
+
+Special character found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Digit found
+At most 20 characters found
+
+Long Enough; conditions were not satisfied
+PASS P06 error marker never echoes password text
+RESULT: 6 dynamic-password view checks passed; 0 failed.
+
+*** Fetching account data for user: firstAdmin
+PASS R01 first-user completion clearly requires another login
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by com.sun.marlin.OffHeapArray (file:/[project]/lib/javafx-graphics.jar)
+WARNING: Please consider reporting this to the maintainers of class com.sun.marlin.OffHeapArray
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+PASS R02 first-user completion returns to the login scene
+PASS R03 first-user completion clears the authenticated session
+*** Fetching account data for user: firstAdmin
+PASS R04 ordinary display resets the singleton to the role-home action
+RESULT: 4 first-user relogin checks passed; 0 failed.
+
+======================================================================
+TP1 Regression Suite
+======================================================================
+______________________________________________________________________
+
+Input Validation Testing Automation
+
+Current Final Input  Next
+State   State Char  State  Size
+   0             a     1     1
+   1       F     g     1     2
+   1       F     u     1     3
+   1       F     p     1     4
+   1       F     t     1     5
+   1       F     5     1     6
+   1       F     4     1     7
+   1       F     5     1     8
+   1       F   None
+The loop has ended.
+______________________________________________________________________
+
+Test case: 1
+Testing: UserName "agupt545" is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 2
+Testing: An empty UserName is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+
+Current Final Input  Next
+State   State Char  State  Size
+   0             1    -1     0
+The loop has ended.
+______________________________________________________________________
+
+Test case: 3
+Testing: UserName "1abc" (starts with a digit) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+
+Current Final Input  Next
+State   State Char  State  Size
+   0             X     1     1
+   1       F     X     1     2
+   1       F     X     1     3
+   1       F     X     1     4
+   1       F     X     1     5
+   1       F     X     1     6
+   1       F     X     1     7
+   1       F     X     1     8
+   1       F     X     1     9
+   1       F     X     1     10
+   1       F     X     1     11
+   1       F     X     1     12
+   1       F     X     1     13
+   1       F     X     1     14
+   1       F     X     1     15
+   1       F     X     1     16
+   1       F     X     1     17
+   1       F     X     1     18
+   1       F     X     1     19
+   1       F     X     1     20
+   1       F     X     1     21
+   1       F     X     1     22
+   1       F     X     1     23
+   1       F     X     1     24
+   1       F     X     1     25
+   1       F     X     1     26
+   1       F     X     1     27
+   1       F     X     1     28
+   1       F     X     1     29
+   1       F     X     1     30
+   1       F     X     1     31
+   1       F     X     1     32
+   1       F     X     1     33
+The loop has ended.
+______________________________________________________________________
+
+Test case: 4
+Testing: A 10,000 character UserName is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 5
+Testing: Password "Aa!15678" is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 6
+Testing: Password "aa!15678" (no upper case) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 7
+Testing: Password "Aa115678" (no special character) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 8
+Testing: Password "Aa!1567" (7 characters) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 9
+Testing: Password of exactly 20 characters is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 10
+Testing: Password of 21 characters is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 11
+Testing: A 10,000 character password is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 12
+Testing: Email "agupt545@asu.edu" is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 13
+Testing: Email "first.last+tag_1%x-y@sub.example.co.uk" is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 14
+Testing: An empty email address is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 15
+Testing: Email "agupt545.asu.edu" (no @) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 16
+Testing: Email "a@b@asu.edu" (two @) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 17
+Testing: Email "@asu.edu" (no mailbox name) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 18
+Testing: Email "agupt545@" (no domain) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 19
+Testing: Email "agupt545@asu" (no top-level domain) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 20
+Testing: Email "agupt545@asu.e" (one letter TLD) is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 21
+Testing: Email "first..last@asu.edu" is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 22
+Testing: Email "agupt545.@asu.edu" is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 23
+Testing: Email "agupt545@-asu.edu" is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 24
+Testing: Email "agupt 545@asu.edu" is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 25
+Testing: An email address longer than 254 characters is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 26
+Testing: A 10,000 character email address is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 27
+Testing: The recognizer records the index of the error
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 28
+Testing: Name "Aditya" is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 29
+Testing: Name "Anne-Marie O'Brien" is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 30
+Testing: An empty name is accepted (the field may be cleared)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 31
+Testing: Name "Aditya2" is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 32
+Testing: A name of exactly 50 characters is accepted
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 33
+Testing: A name of 51 characters is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 34
+Testing: A 10,000 character name is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+
+Current Final Input  Next
+State   State Char  State  Size
+   0             1    -1     0
+The loop has ended.
+______________________________________________________________________
+
+Test case: 35
+Testing: The account update page refuses UserName "1abc" as well
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 36
+Testing: The account update page refuses email "agupt545@asu" as well
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 37
+Testing: A null password is refused without an exception
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 38
+Testing: A tab character is refused as an invalid password character
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 39
+Testing: A valid password sets every observable requirement flag
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 40
+Testing: Overlong input clears all prior requirement flags
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 41
+Testing: Empty input clears all prior requirement flags
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 42
+Testing: A valid password still succeeds after an excessive paste
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 43
+Testing: A 20-character password confirmation is within the limit
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 44
+Testing: A 21-character password confirmation is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 45
+Testing: A 10,000-character password confirmation is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 46
+Testing: A null password confirmation is refused safely
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Number of tests passed: 46
+Number of tests failed: 0
+______________________________________________________________________
+
+Role Management Testing Automation
+______________________________________________________________________
+
+Test case: 1
+Testing: Add Viewer role to contribOne
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 2
+Testing: contribOne still has the Contributor role
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 3
+Testing: Remove Viewer role from contribOne
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 4
+Testing: Add Admin role to contribOne (Admin count becomes 2)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 5
+Testing: Remove Admin from adminOne while contribOne is also Admin
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 6
+Testing: Remove Admin from the last remaining Admin (must be refused)
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 7
+Testing: Last Admin still has the Admin role after the refusal
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 8
+Testing: Update a role that does not exist (Role1)
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 9
+Testing: Update a role with an illegal value ("yes")
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 10
+Testing: Update a role with a 10,000 character role name
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 11
+Testing: Add Viewer to a user who does not exist
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 12
+Testing: getUserAccountDetails for an unknown user returns false
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 13
+Testing: Add Curator role to contribOne
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 14
+Testing: contribOne now plays exactly three roles (Admin, Contributor, Curator)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 15
+Testing: Remove Curator role from contribOne, keep Admin and Contributor
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 16
+Testing: loginCurator succeeds for adminOne after Curator is added
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Number of tests passed: 16
+Number of tests failed: 0
+______________________________________________________________________
+
+Invitation Expiration Testing Automation
+______________________________________________________________________
+
+Test case: 1
+Testing: Parse a valid date with time "14:30"
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 2
+Testing: Parse time "2:30 PM" (wrong format)
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 3
+Testing: Parse with no date chosen
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 4
+Testing: Parse a 10,000 character time string
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 5
+Testing: Validate a deadline one hour in the past
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 6
+Testing: Validate a deadline one hour in the future
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 7
+Testing: Validate a deadline 31 days in the future
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 8
+Testing: Generate an invitation that expires in 2 hours
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 9
+Testing: Stored deadline equals the requested deadline
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 10
+Testing: Live invitation is usable (not expired, role is Contributor)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 11
+Testing: Generate an invitation with a deadline in the past
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 12
+Testing: Generate an invitation with a null deadline
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 13
+Testing: Invitation usable before its deadline and expired after it
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 14
+Testing: Purge removes 1 expired invitation and keeps 2 live ones
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 15
+Testing: Unknown invitation code is reported as expired
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 16
+Testing: Default invitation expires about 24 hours from now
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Number of tests passed: 16
+Number of tests failed: 0
+______________________________________________________________________
+
+Invitation Management Testing Automation
+______________________________________________________________________
+
+Test case: 1
+Testing: A new database has an empty invitation list
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 2
+Testing: Three invitations were created and all have codes
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 3
+Testing: The invitation list contains three entries
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 4
+Testing: The list is ordered by deadline (c@asu.edu expires first)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 5
+Testing: The entry for codeA carries a@asu.edu and the Contributor role
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 6
+Testing: A live invitation reports the status "Active"
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 7
+Testing: The displayed deadline is 16 characters (yyyy-MM-dd HH:mm)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 8
+Testing: Revoking codeB succeeds
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 9
+Testing: The revoked code no longer has a role
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 10
+Testing: The revoked code is treated as expired
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 11
+Testing: Revoking codeB a second time is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 12
+Testing: Revoking a code that does not exist is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 13
+Testing: Revoking an empty code is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 14
+Testing: Revoking a 10,000 character code is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 15
+Testing: Revoking a null code is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 16
+Testing: b@asu.edu may be invited again after the revocation
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 17
+Testing: An invitation past its deadline reports "Expired"
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 18
+Testing: Purging removes 1 expired invitation and keeps the live one
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 19
+Testing: Purging a second time removes nothing
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 20
+Testing: The surviving invitation is codeA
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Number of tests passed: 20
+Number of tests failed: 0
+______________________________________________________________________
+
+User Management Testing Automation
+______________________________________________________________________
+
+Test case: 1
+Testing: getAllUsers returns all four registered users
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 2
+Testing: The list is sorted by username (adminOne is first)
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 3
+Testing: No password is included in the listed users
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 4
+Testing: fullName builds "Ada B Lovelace"
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 5
+Testing: fullName of a user with no names is empty
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 6
+Testing: rolesAsText reports "Admin" for adminOne
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 7
+Testing: rolesAsText reports "Contributor, Viewer" for contribOne
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 8
+Testing: rolesAsText reports "(none)" for a user with no roles
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 9
+Testing: blankIfNull turns null into an empty string
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 10
+Testing: Delete policy refuses the "<Select a User>" placeholder
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 11
+Testing: Delete policy refuses deleting your own account
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 12
+Testing: Delete policy refuses a user who does not exist
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 13
+Testing: Delete policy accepts deleting viewerOne
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 14
+Testing: Deleting viewerOne succeeds and removes one row
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 15
+Testing: Deleting viewerOne a second time is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 16
+Testing: Deleting adminTwo while adminOne is also an Admin
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 17
+Testing: Deleting the last remaining Admin (must be refused)
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 18
+Testing: The last Admin still exists after the refusal
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 19
+Testing: Delete policy refuses the last remaining Admin
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 20
+Testing: Deleting a user named by 10,000 characters
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 21
+Testing: Deleting a null username
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Number of tests passed: 21
+Number of tests failed: 0
+______________________________________________________________________
+
+One-Time Password Testing Automation
+______________________________________________________________________
+
+Test case: 1
+Testing: A new user has no active one-time password
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 2
+Testing: 100 generated one-time passwords all satisfy the requirements
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 3
+Testing: A generated one-time password is 12 characters long
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 4
+Testing: Two generated one-time passwords differ
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 5
+Testing: Setting a one-time password for contribOne
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 6
+Testing: contribOne now has an active one-time password
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 7
+Testing: The stored deadline equals the requested deadline
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 8
+Testing: A wrong one-time password is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 9
+Testing: A wrong attempt does not consume the valid one-time password
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 10
+Testing: The correct one-time password is accepted before its deadline
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 11
+Testing: Successful one-time login consumes the credential immediately
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 12
+Testing: The consumed one-time password cannot be reused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 13
+Testing: The permanent password is unchanged until reset
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 14
+Testing: The reset password is written successfully
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 15
+Testing: The new permanent password is stored
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 16
+Testing: A fresh session accepts the new permanent password
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 17
+Testing: The old permanent password is no longer accepted
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 18
+Testing: Setting a one-time password with a past deadline is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 19
+Testing: Setting a one-time password with no deadline is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 20
+Testing: Setting an empty one-time password is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 21
+Testing: A one-time password cannot be set for a missing user
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 22
+Testing: An expired one-time password is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 23
+Testing: An expired one-time password is purged
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 24
+Testing: A 10,000-character one-time-password input is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 25
+Testing: Oversized input does not consume the valid credential
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 26
+Testing: A null one-time-password input is refused
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 27
+Testing: Null input does not consume the valid credential
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 28
+Testing: A replaced one-time password no longer works
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 29
+Testing: The replacement remains active after the wrong old value
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 30
+Testing: The replacement one-time password works
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 31
+Testing: The replacement is consumed after its first use
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 32
+Testing: Two simultaneous redemptions succeed exactly once
+Expected: true   Observed: true
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Test case: 33
+Testing: The concurrently redeemed credential is no longer active
+Expected: false   Observed: false
+***Success*** The test case produced the expected result.
+
+______________________________________________________________________
+
+Number of tests passed: 33
+Number of tests failed: 0
+
+======================================================================
+TP1 Regression Suite Summary
+======================================================================
+Input Validation           passed:  46   failed:   0
+Role Management            passed:  16   failed:   0
+Invitation Expiration      passed:  16   failed:   0
+Invitation Management      passed:  20   failed:   0
+User Management            passed:  21   failed:   0
+One-Time Password          passed:  33   failed:   0
+----------------------------------------------------------------------
+TOTAL                      passed: 152   failed:   0
+======================================================================
+All TP1 test cases passed. The regression checkpoint is clean.
+
+All 12 suites passed.

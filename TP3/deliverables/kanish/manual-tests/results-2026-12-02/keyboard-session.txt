@@ -1,0 +1,49 @@
+2026-12-02T19:07:30.660827300-07:00 Screen: refine
+2026-12-02T19:07:30.679776200-07:00 Focus: TextArea #refine-title
+2026-12-02T19:07:49.366876200-07:00 Resized: 740.0x600.0
+2026-12-02T19:08:03.978840-07:00 Focus: TextArea #refine-original-text
+2026-12-02T19:08:14.525704400-07:00 Focus: TextArea #refine-title
+2026-12-02T19:08:47.590534500-07:00 Focus: TextField #refine-source
+2026-12-02T19:09:19.368097300-07:00 Focus: Button #refine-prepare
+2026-12-02T19:09:28.562866100-07:00 Focus: TextArea #refine-title
+2026-12-02T19:09:33.921298500-07:00 Focus: TextArea #refine-situation
+2026-12-02T19:09:48.146063300-07:00 Focus: Button #refine-prepare
+2026-12-02T19:10:09.188453200-07:00 Focus: TextArea #refine-situation
+2026-12-02T19:10:15.934153400-07:00 Focus: TextField #refine-source
+2026-12-02T19:10:24.133626200-07:00 Focus: Button #refine-prepare
+2026-12-02T19:10:33.386601700-07:00 Focus: TextField #refine-source
+2026-12-02T19:10:38.249532-07:00 Focus: TextArea #refine-text
+2026-12-02T19:10:45.212810800-07:00 Focus: Button #refine-prepare
+2026-12-02T19:10:59.057746800-07:00 Focus: TextArea #refine-text
+2026-12-02T19:11:04.991181500-07:00 Focus: Button #refine-prepare
+2026-12-02T19:11:05.088356600-07:00 Focus: Button #refine-apply
+2026-12-02T19:11:11.079168-07:00 Focus: Button #refine-discard
+2026-12-02T19:11:17.707327400-07:00 Focus: Button #tp3-back
+2026-12-02T19:11:22.951707700-07:00 Screen: contributor
+2026-12-02T19:11:22.953707600-07:00 Database reopened; contributor title=JavaFX launch configuration
+2026-12-02T19:11:27.139918300-07:00 Screen: refine
+2026-12-02T19:11:27.167842200-07:00 Focus: TextArea #refine-title
+2026-12-02T19:11:33.661042400-07:00 Focus: TextField #refine-source
+2026-12-02T19:54:12.399562100-07:00 Focus: Button #refine-prepare
+2026-12-02T19:54:21.251603-07:00 Focus: TextArea #refine-title
+2026-12-02T19:54:27.423028100-07:00 Focus: Button #refine-prepare
+2026-12-02T19:54:27.476997400-07:00 Focus: Button #refine-apply
+2026-12-02T19:54:33.685419500-07:00 Focus: Button #refine-discard
+2026-12-02T19:54:39.544905200-07:00 Focus: Button #refine-apply
+2026-12-02T19:54:46.408005400-07:00 Focus: Button #tp3-back
+2026-12-02T19:54:52.250328200-07:00 Screen: contributor
+2026-12-02T19:54:52.254502200-07:00 Database reopened; contributor title=Set the JavaFX module path before launch
+2026-12-02T19:55:10.654212100-07:00 Screen: viewer
+2026-12-02T19:55:10.796719600-07:00 Focus: TextField #viewer-search
+2026-12-02T19:55:22.354676200-07:00 Focus: Button #viewer-find
+2026-12-02T19:55:37.653377300-07:00 Focus: TextField #viewer-search
+2026-12-02T19:55:56.040340700-07:00 Focus: Button #viewer-clear
+2026-12-02T19:55:56.094509800-07:00 Focus: TextField #viewer-search
+2026-12-02T19:56:13.173422600-07:00 Focus: ListView #viewer-list
+2026-12-02T19:56:17.904735300-07:00 Focus: Button #viewer-open
+2026-12-02T19:56:52.136622900-07:00 Screen: refine
+2026-12-02T19:56:52.642033700-07:00 Focus: TextArea #refine-title
+2026-12-02T19:57:19.795197300-07:00 Focus: TextArea #refine-situation
+2026-12-02T19:57:28.125378900-07:00 Focus: TextArea #refine-text
+2026-12-02T19:57:33.368551600-07:00 Focus: TextField #refine-source
+2026-12-02T19:57:38.429875500-07:00 Focus: Button #refine-prepare

@@ -1,0 +1,24 @@
+Manual check results - December 2, 2026
+Build: bfb83bc040fab4e5ff4d5cdf80d993bfd3332f78
+Environment: Windows, JDK 25, project JavaFX libraries, separate file-backed H2 database.
+Method: UI interaction and visual review using production views. A local test harness seeded demo users and switched roles; this does not claim a manual login test. Automated regression results supplement the UI checks.
+
+KG-M01 - PASS, combined coverage. Viewer lists alice and bob. JavaFX modulepath gives one result; zz_no_match_728 gives zero and a clear-search hint. Clear restores two results. Individual case-insensitive keyword and alias cases passed JUnit.
+KG-M02 - PASS, combined coverage. Read-only fields and private-data exclusion passed JUnit and UI review. Viewer details show 1 experience, 2.5 elapsed hours and 2.5 effort hours. Back retains the query. Zero-experience totals passed JUnit.
+KG-M03 - PASS with keyboard clarification. Both Viewer and refinement remain usable at 740x600. Scrolling reaches hidden actions. Viewer Search and Explore work through Tab and Enter. Refinement uses Ctrl+Tab between multiline fields, Tab from source to Review, and Tab/Shift+Tab between Apply and Discard. Enter activates the focused decision. Accessibility focus text was stale; application focus logging and visible focus were used to verify navigation.
+KG-M04 - PASS for prepared-wording review. Original and proposed text remain separate; Review does not edit live wording. The reviewed title makes the existing module-path advice explicit without adding facts. Prompt privacy is covered by JUnit. No live model-quality result is claimed.
+KG-M05 - PASS. An edited candidate was reviewed and discarded using the keyboard. Original wording remained unchanged after closing and reopening the database.
+KG-M06 - PASS. Explicit Apply saved the reviewed title. Contributor details show Edited by curator and the saved wording after storage reopen. Owner, category and lock preservation also passed JUnit.
+KG-M07 - PASS. Invalid title, blank situation, blank lesson, missing source and unchanged wording were rejected. Messages explain the correction; candidate input remains available. Corrected input can be reviewed and applied.
+KG-M08 - PASS, automated. Stale proposals, changed sessions and revoked roles are rejected. Newer contributor text is retained. See the 176-case JUnit execution.
+KG-M09 - OPTIONAL / NOT RUN LIVE. Local generation is disabled without a configured model. The supported paste path works. Refused connection and malformed/oversized HTTP response checks passed using local test fixtures. No model was installed or configured for this check.
+KG-M10 - PASS for persistence; recording playback remains pending. Discard retained the original text after database reopen. Applied text and the contributor indicator survived reopen. The application was then quit and relaunched in a new Java process; the applied title remained. Audio/video playback must be checked after recording.
+
+Team integration coverage
+TEAM-M01/M02: lock enforcement, history retention and audit rollback pass automated tests, including the four repaired failures. This is not a completed cross-role manual team sign-off.
+TEAM-M04/M05: merged-statistics and visibility tests pass, including the JavaFX statistics workflow; statistics-owner manual sign-off remains separate.
+TEAM-M03/M06: assessment and AI search-term workflows are not integrated into the checked main revision and cannot be signed off here.
+
+Automated verification on this build: 176/176 JUnit cases and all 12 additional suites passed. No tests were disabled.
+Evidence: keyboard-session.txt; existing application/test Javadoc; local test reports under outputs/TP3_Database_Fix_2026-12-02.
+No observation was backdated or attributed to a student personally operating the controls.

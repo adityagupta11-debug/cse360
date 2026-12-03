@@ -1,0 +1,240 @@
+[project]\src\module-info.java:1: warning: [module] module name component FoundationsF26 should avoid terminal digits
+module FoundationsF26 {
+       ^
+1 warning
+Application compiled successfully.
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by com.sun.marlin.OffHeapArray (file:/[project]/lib/javafx-graphics.jar)
+WARNING: Please consider reporting this to the maintainers of class com.sun.marlin.OffHeapArray
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  ├─ LessonStatisticsTest ✔
+│  │  ├─ medianOfEvenCount() ✔
+│  │  ├─ teamM04Arithmetic() ✔
+│  │  ├─ roundingIsHalfUp() ✔
+│  │  ├─ summaryText() ✔
+│  │  ├─ membersGroupedIgnoringCaseAndSpaces() ✔
+│  │  ├─ emptySelection() ✔
+│  │  ├─ attemptsOutsideTheSelectionAreIgnored() ✔
+│  │  ├─ formatHours() ✔
+│  │  └─ memberMeanUsesTheirOwnAttempts() ✔
+│  ├─ RefinementFeatureTest ✔
+│  │  ├─ providerFailureDoesNotChangeLesson() ✔
+│  │  ├─ applyPreservesOwnershipAndLocks() ✔
+│  │  ├─ malformedResponseIsRejected(String) ✔
+│  │  │  ├─ [1] not json ✔
+│  │  │  ├─ [2] {} ✔
+│  │  │  ├─ [3] {"title":42} ✔
+│  │  │  └─ [4] [] ✔
+│  │  ├─ logoutAndRoleRevocationAreRechecked() ✔
+│  │  ├─ structuredResponsePreservesCategory() ✔
+│  │  ├─ proposalDoesNotMutateLesson() ✔
+│  │  ├─ staleProposalCannotOverwriteNewContributorText() ✔
+│  │  ├─ otherCuratorCannotApply() ✔
+│  │  ├─ auditFailureRollsBackLessonUpdate() ✔
+│  │  ├─ discardLeavesLessonUntouched() ✔
+│  │  ├─ deletedLessonCannotBeResurrected() ✔
+│  │  ├─ changedSessionWhileToolRunsIsRejected() ✔
+│  │  ├─ alreadyReviewedCannotBeAppliedAgain() ✔
+│  │  ├─ invalidOrUnchangedWordingIsRejected() ✔
+│  │  ├─ pendingReviewSurvivesReopen() ✔
+│  │  ├─ sourceAndOriginalAreValidated() ✔
+│  │  ├─ promptHasOnlyCoreText() ✔
+│  │  └─ onlyCuratorsMayRefine(String) ✔
+│  │     ├─ [1] alice ✔
+│  │     ├─ [2] vera ✔
+│  │     └─ [3] admin ✔
+│  ├─ LessonAuditRegressionTest ✔
+│  │  ├─ legacyLocksShareHistoryAndIgnoreRepeats() ✔
+│  │  ├─ deletionFailureKeepsLesson() ✔
+│  │  ├─ deletionRecordsActorTitleAndTimeOnce() ✔
+│  │  └─ legacyLockFailureKeepsOriginalState() ✔
+│  ├─ StatisticsFeatureTest ✔
+│  │  ├─ invalidSelectionsAreRejected() ✔
+│  │  ├─ curatorNotesAndSearchTermsSurviveSaving() ✔
+│  │  ├─ otherContributorsNeverSeeStatistics() ✔
+│  │  ├─ modelRejectsMissingLesson() ✔
+│  │  ├─ teamM04MergedStatistics() ✔
+│  │  ├─ viewerPrivacyUnchanged() ✔
+│  │  ├─ deletingLessonRemovesItsStatistics() ✔
+│  │  ├─ memberHoursMatchSavedRows() ✔
+│  │  ├─ revokedCuratorIsRefused() ✔
+│  │  ├─ deselectingALessonRecomputes() ✔
+│  │  ├─ resavingKeepsVisibilityAndReplacesNumbers() ✔
+│  │  ├─ saveMustIncludeTheLesson() ✔
+│  │  ├─ statisticsSurviveRestart() ✔
+│  │  ├─ contributorProjectionHidesCuratorData() ✔
+│  │  ├─ onlyCuratorsMayUseStatistics(String) ✔
+│  │  │  ├─ [1] alice ✔
+│  │  │  ├─ [2] vera ✔
+│  │  │  └─ [3] admin ✔
+│  │  ├─ savedStatisticsStartHidden() ✔
+│  │  ├─ visibilityFollowsCurator() ✔
+│  │  ├─ modelPreselectsTheSavedSelection() ✔
+│  │  ├─ cannotShareBeforeSaving() ✔
+│  │  └─ modelListsSameCategoryFirst() ✔
+│  ├─ OllamaProviderTest ✔
+│  │  ├─ refusedConnectionDoesNotReturnFakeSuggestion() ✔
+│  │  ├─ requestIsStructuredAndResponseIsParsed() ✔
+│  │  ├─ excessiveResponseIsRejected() ✔
+│  │  ├─ failureStatusIsActionable() ✔
+│  │  ├─ remoteEndpointAndInvalidModelAreRejected() ✔
+│  │  └─ missingStructuredResponseIsRejected() ✔
+│  ├─ ViewerFeatureTest ✔
+│  │  ├─ savedSearchTermsMatchWithoutExposingPrivateNotes() ✔
+│  │  ├─ roleRevocationIsImmediate() ✔
+│  │  ├─ blankSearchRestoresAllAndLongInputIsRejected() ✔
+│  │  ├─ searchTermsAndPublicReadsSurviveReopen() ✔
+│  │  ├─ publicProjectionContainsOnlyPublicData() ✔
+│  │  ├─ detailAndMissingLesson() ✔
+│  │  ├─ viewerListsAllOwners() ✔
+│  │  ├─ wildcardAndSqlInputAreLiteral(String) ✔
+│  │  │  ├─ [1] % ✔
+│  │  │  ├─ [2] _ ✔
+│  │  │  ├─ [3] ' OR 1=1 -- ✔
+│  │  │  └─ [4] \ ✔
+│  │  ├─ logoutDeniesFurtherReads() ✔
+│  │  ├─ otherRolesCannotUseViewerApi(String) ✔
+│  │  │  ├─ [1] alice ✔
+│  │  │  ├─ [2] carol ✔
+│  │  │  └─ [3] admin ✔
+│  │  ├─ viewerCannotUseContributorWriteOrCuratorNotes() ✔
+│  │  ├─ noExperiencesHaveZeroStatistics() ✔
+│  │  ├─ coreSearchIsCaseInsensitiveAndRequiresAllTokens() ✔
+│  │  └─ statisticsUseIndependentDurationAndEffortSums() ✔
+│  ├─ Tp3WindowTests ✔
+│  │  ├─ viewerAndRefinementWorkflow() ✔
+│  │  └─ curatorStatisticsWorkflow() ✔
+│  ├─ Curator pages: lock section and all-lessons list ✔
+│  │  ├─ saveLocksRefusesNonCurator(String) ✔
+│  │  │  ├─ Save locks: alice is refused and told only a curator can ✔
+│  │  │  ├─ Save locks: vera is refused and told only a curator can ✔
+│  │  │  ├─ Save locks: dave is refused and told only a curator can ✔
+│  │  │  └─ Save locks: no session is refused and told only a curator can ✔
+│  │  ├─ All-lessons list: a curator sees every contributor's lessons ✔
+│  │  ├─ Open a lesson: the check boxes show its current locks ✔
+│  │  ├─ Save locks: only the changed locks are saved, newest history first ✔
+│  │  ├─ Open a lesson: a missing lesson returns nothing ✔
+│  │  ├─ Save locks: a lesson deleted while open is reported as gone ✔
+│  │  ├─ History line: says who, what, and when ✔
+│  │  ├─ All-lessons list: empty when no one is signed in ✔
+│  │  ├─ History lines: empty for a non-curator instead of an error ✔
+│  │  ├─ Save locks: unlocking for a regrade is saved and recorded ✔
+│  │  └─ Save locks: nothing changed means nothing saved or recorded ✔
+│  ├─ Security Logging and Alerting Failures (A09): JT-20 to JT-22 ✔
+│  │  ├─ JT-22 (R11) Every change moves the lesson's updatedAt time forward ✔
+│  │  ├─ JT-21 (R10) Deleting a lesson records that it happened, by whom, and when ✔
+│  │  └─ JT-20 (R10) Locking a lesson records who locked it ✔
+│  ├─ Lock history prototype (TP3 aspect: Curator locking) ✔
+│  │  ├─ invalidFieldsAreRefused(String) ✔
+│  │  │  ├─ LH-04 (TR-3, TR-12) field name [null] is refused ✔
+│  │  │  ├─ LH-04 (TR-3, TR-12) field name [] is refused ✔
+│  │  │  ├─ LH-04 (TR-3, TR-12) field name [Owner] is refused ✔
+│  │  │  ├─ LH-04 (TR-3, TR-12) field name [title] is refused ✔
+│  │  │  ├─ LH-04 (TR-3, TR-12) field name [TITLE] is refused ✔
+│  │  │  ├─ LH-04 (TR-3, TR-12) field name [lessonLocked] is refused ✔
+│  │  │  └─ LH-04 (TR-3, TR-12) field name [Entire lesson] is refused ✔
+│  │  ├─ LH-11 (TR-4) Locks set by the prototype are enforced by the TP2 code ✔
+│  │  ├─ LH-09 (TR-12) Only a Curator can read the lock history ✔
+│  │  ├─ lockRecordsOneEntry(String) ✔
+│  │  │  ├─ LH-01 (TR-12) Locking [Entire lesson] records who, what, and when ✔
+│  │  │  ├─ LH-01 (TR-12) Locking [Title] records who, what, and when ✔
+│  │  │  ├─ LH-01 (TR-12) Locking [Category] records who, what, and when ✔
+│  │  │  ├─ LH-01 (TR-12) Locking [Situation] records who, what, and when ✔
+│  │  │  └─ LH-01 (TR-12) Locking [Lesson] records who, what, and when ✔
+│  │  ├─ nonCuratorsAreRefused(String) ✔
+│  │  │  ├─ LH-03 (TR-10, TR-12) alice is refused and nothing is recorded ✔
+│  │  │  ├─ LH-03 (TR-10, TR-12) vera is refused and nothing is recorded ✔
+│  │  │  ├─ LH-03 (TR-10, TR-12) dave is refused and nothing is recorded ✔
+│  │  │  └─ LH-03 (TR-10, TR-12) no session is refused and nothing is recorded ✔
+│  │  ├─ LH-02 (TR-12) Lock then unlock records two entries in order ✔
+│  │  ├─ LH-07 (TR-11) Removing the Curator role stops the very next lock ✔
+│  │  ├─ LH-06 (TR-13) Repeated lock and unlock record only the real changes ✔
+│  │  ├─ lessonIdBoundaries(String, boolean) ✔
+│  │  │  ├─ LH-05 (TR-13, TR-12) lesson ID 0: exists = false ✔
+│  │  │  ├─ LH-05 (TR-13, TR-12) lesson ID -1: exists = false ✔
+│  │  │  ├─ LH-05 (TR-13, TR-12) lesson ID last ID + 1: exists = false ✔
+│  │  │  └─ LH-05 (TR-13, TR-12) lesson ID last ID: exists = true ✔
+│  │  ├─ LH-10 (TR-12) The history survives the lesson being deleted ✔
+│  │  └─ LH-08 (TR-12) If the record cannot be saved, the lock is not saved either ✔
+│  ├─ SQL Injection (CWE-89, A05): JT-09 to JT-14 ✔
+│  │  ├─ experiencePayloadsAtLengthLimits(int, boolean) ✔
+│  │  │  ├─ JT-11 (R5) experience payloads with a 100-character member name, accepted = true ✔
+│  │  │  └─ JT-11 (R5) experience payloads with a 101-character member name, accepted = fals... ✔
+│  │  ├─ unlistedFieldNamesAreRefused(String) ✔
+│  │  │  ├─ JT-13 (R6) field name [null] is refused before any SQL ✔
+│  │  │  ├─ JT-13 (R6) field name [] is refused before any SQL ✔
+│  │  │  ├─ JT-13 (R6) field name [titleLocked=TRUE, lessonLocked] is refused before any SQL ✔
+│  │  │  ├─ JT-13 (R6) field name [Title; DROP TABLE lessonDB] is refused before any SQL ✔
+│  │  │  ├─ JT-13 (R6) field name [title] is refused before any SQL ✔
+│  │  │  ├─ JT-13 (R6) field name [TITLE] is refused before any SQL ✔
+│  │  │  ├─ JT-13 (R6) field name [lessonLocked] is refused before any SQL ✔
+│  │  │  └─ JT-13 (R6) field name [Lesson Text] is refused before any SQL ✔
+│  │  ├─ lessonPayloadAtLengthLimits(String, int, boolean) ✔
+│  │  │  ├─ JT-10 (R5) Lesson text payload of 2000 characters, accepted = true ✔
+│  │  │  ├─ JT-10 (R5) Lesson text payload of 2001 characters, accepted = false ✔
+│  │  │  ├─ JT-10 (R5) Title payload of 100 characters, accepted = true ✔
+│  │  │  └─ JT-10 (R5) Title payload of 101 characters, accepted = false ✔
+│  │  ├─ JT-13 (R6) Locking a lesson ID that does not exist reports NOT_FOUND ✔
+│  │  ├─ curatorPayloadAtLengthLimits(String, int, boolean) ✔
+│  │  │  ├─ JT-12 (R5) curator notes payload of 8000 characters, accepted = true ✔
+│  │  │  ├─ JT-12 (R5) curator notes payload of 8001 characters, accepted = false ✔
+│  │  │  ├─ JT-12 (R5) curator search terms payload of 2000 characters, accepted = true ✔
+│  │  │  └─ JT-12 (R5) curator search terms payload of 2001 characters, accepted = false ✔
+│  │  ├─ JT-14 (R5, R4) An injected owner name cannot list every lesson ✔
+│  │  ├─ JT-12 (R5) Null curator notes or search terms are refused ✔
+│  │  └─ JT-09 (R5) Injection payloads in title, situation, and lesson text are stored as... ✔
+│  ├─ Missing Authorization (CWE-862): JT-01 to JT-08 ✔
+│  │  ├─ JT-07 (R3) Role removal and logout take effect on the next call ✔
+│  │  ├─ privilegedUsersCanCurate(String) ✔
+│  │  │  ├─ JT-06 (R2) carol can lock, unlock, flag, and keep curator notes ✔
+│  │  │  └─ JT-06 (R2) dave can lock, unlock, flag, and keep curator notes ✔
+│  │  ├─ JT-02 (R1) Viewer-only session is refused exactly like no session ✔
+│  │  ├─ JT-01 (R1) No session: every lesson and experience call is refused ✔
+│  │  ├─ JT-08 (R4) Naming another contributor as owner or actor is refused ✔
+│  │  ├─ JT-03 (R1, R2) Curator-only session: cannot add lessons, can see all and lock ✔
+│  │  ├─ JT-04 (R1) Contributor session: every operation on her own lesson succeeds ✔
+│  │  └─ JT-05 (R2) Contributor cannot lock, flag, or touch curator data ✔
+│  └─ Exposure of Sensitive Information (CWE-200): JT-15 to JT-19 ✔
+│     ├─ othersIdsLookMissing(String) ✔
+│     │  ├─ JT-16 (R8) bob updates and deletes alice's lesson: must look like a missing less... ✔
+│     │  ├─ JT-16 (R8) bob updates and deletes last ID + 1: must look like a missing lesson ✔
+│     │  ├─ JT-16 (R8) bob updates and deletes 0: must look like a missing lesson ✔
+│     │  ├─ JT-16 (R8) bob updates and deletes -1: must look like a missing lesson ✔
+│     │  └─ JT-16 (R8) bob updates and deletes Integer.MAX_VALUE: must look like a missing l... ✔
+│     ├─ onlyOwnIdIsReadable(String) ✔
+│     │  ├─ JT-19 (R7) alice reads ID Integer.MIN_VALUE ✔
+│     │  ├─ JT-19 (R7) alice reads ID -1 ✔
+│     │  ├─ JT-19 (R7) alice reads ID 0 ✔
+│     │  ├─ JT-19 (R7) alice reads ID 1 ✔
+│     │  ├─ JT-19 (R7) alice reads ID her own ✔
+│     │  ├─ JT-19 (R7) alice reads ID last ID ✔
+│     │  ├─ JT-19 (R7) alice reads ID last ID + 1 ✔
+│     │  └─ JT-19 (R7) alice reads ID Integer.MAX_VALUE ✔
+│     ├─ JT-17 (R8) No session: invalid input must still get UNAUTHORIZED ✔
+│     ├─ JT-15 (R7) A Contributor cannot read another contributor's data by any method ✔
+│     └─ JT-18 (R9) Curator-only notes never appear in a Contributor's results ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 13200 ms
+[        33 containers found      ]
+[         0 containers skipped    ]
+[        33 containers started    ]
+[         0 containers aborted    ]
+[        33 containers successful ]
+[         0 containers failed     ]
+[       176 tests found           ]
+[         0 tests skipped         ]
+[       176 tests started         ]
+[         0 tests aborted         ]
+[       176 tests successful      ]
+[         0 tests failed          ]
+
+
+JUnit XML summary: tests=176, failures=0, errors=0, skipped=0
+
