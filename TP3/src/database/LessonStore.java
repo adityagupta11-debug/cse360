@@ -58,9 +58,9 @@ final class LessonStore {
   }
 
   LessonResult add(LessonsLearned lesson) throws SQLException {
-    if (!LessonRecognizer.checkForValidLesson(lesson).isEmpty()) return LessonResult.INVALID_INPUT;
     String actor = actor();
     if (actor == null) return LessonResult.UNAUTHORIZED;
+    if (!LessonRecognizer.checkForValidLesson(lesson).isEmpty()) return LessonResult.INVALID_INPUT;
     if (!actor.equals(lesson.getOwner())) return LessonResult.NOT_OWNER;
     // VG01: never persist client-supplied locks, curator flags, timestamps or ownership.
     try (PreparedStatement p =
@@ -118,9 +118,9 @@ final class LessonStore {
   }
 
   LessonResult update(LessonsLearned lesson, String claimedActor) throws SQLException {
-    if (!LessonRecognizer.checkForValidLesson(lesson).isEmpty()) return LessonResult.INVALID_INPUT;
     String actor = actor();
     if (actor == null) return LessonResult.UNAUTHORIZED;
+    if (!LessonRecognizer.checkForValidLesson(lesson).isEmpty()) return LessonResult.INVALID_INPUT;
     if (!actor.equals(claimedActor)) return LessonResult.NOT_OWNER;
     // VG03: unchanged locked fields are allowed, changed locked fields are rejected atomically.
     String sql =
@@ -144,17 +144,35 @@ final class LessonStore {
     String actor = actor();
     if (actor == null) return LessonResult.UNAUTHORIZED;
     if (!actor.equals(claimedActor)) return LessonResult.NOT_OWNER;
-    // VG04: the current row's lock predicates and delete are one operation; FK cascade is atomic.
-    try (PreparedStatement p =
-        connection.prepareStatement(
-            "DELETE FROM lessonDB WHERE id=? AND owner=? AND lessonLocked=FALSE AND"
-                + " titleLocked=FALSE AND categoryLocked=FALSE AND situationLocked=FALSE AND"
-                + " lessonTextLocked=FALSE")) {
-      p.setInt(1, id);
-      p.setString(2, actor);
-      if (p.executeUpdate() == 1) return LessonResult.SUCCESS;
-    }
-    return refused(id, actor);
+    return transaction(
+        () -> {
+          String title;
+          try (PreparedStatement p = connection.prepareStatement(
+              "SELECT title FROM lessonDB WHERE id=? AND owner=? FOR UPDATE")) {
+            p.setInt(1, id);
+            p.setString(2, actor);
+            try (ResultSet rows = p.executeQuery()) {
+              if (!rows.next()) return LessonResult.NOT_FOUND;
+              title = rows.getString(1);
+            }
+          }
+          try (PreparedStatement p = connection.prepareStatement(
+              "DELETE FROM lessonDB WHERE id=? AND owner=? AND lessonLocked=FALSE AND"
+                  + " titleLocked=FALSE AND categoryLocked=FALSE AND situationLocked=FALSE AND"
+                  + " lessonTextLocked=FALSE")) {
+            p.setInt(1, id);
+            p.setString(2, actor);
+            if (p.executeUpdate() != 1) return refused(id, actor);
+          }
+          try (PreparedStatement p = connection.prepareStatement(
+              "INSERT INTO lessonDeletionHistoryDB(lessonId,title,actor) VALUES(?,?,?)")) {
+            p.setInt(1, id);
+            p.setString(2, title);
+            p.setString(3, actor);
+            p.executeUpdate();
+          }
+          return LessonResult.SUCCESS;
+        });
   }
 
   private LessonResult refused(int id, String actor) throws SQLException {
@@ -163,21 +181,51 @@ final class LessonStore {
       p.setInt(1, id);
       try (ResultSet r = p.executeQuery()) {
         if (!r.next()) return LessonResult.NOT_FOUND;
-        return actor.equals(r.getString(1)) ? LessonResult.LOCKED : LessonResult.NOT_OWNER;
+        return actor.equals(r.getString(1)) ? LessonResult.LOCKED : LessonResult.NOT_FOUND;
       }
     }
   }
 
   LessonResult flag(int id, String column, boolean value) throws SQLException {
     if (!privileged()) return LessonResult.UNAUTHORIZED;
-    // column is supplied only by Database's fixed whitelist, never by a widget or SQL input.
-    try (PreparedStatement p =
-        connection.prepareStatement(
-            "UPDATE lessonDB SET " + column + "=?,updatedAt=CURRENT_TIMESTAMP WHERE id=?")) {
-      p.setBoolean(1, value);
-      p.setInt(2, id);
-      return p.executeUpdate() == 1 ? LessonResult.SUCCESS : LessonResult.NOT_FOUND;
-    }
+    String target = switch (column) {
+      case "lessonLocked" -> "Entire lesson";
+      case "titleLocked" -> "Title";
+      case "categoryLocked" -> "Category";
+      case "situationLocked" -> "Situation";
+      case "lessonTextLocked" -> "Lesson";
+      case "curatorEdited" -> null;
+      default -> throw new IllegalArgumentException("Unknown lesson flag.");
+    };
+    return transaction(
+        () -> {
+          try (PreparedStatement p = connection.prepareStatement(
+              "SELECT " + column + " FROM lessonDB WHERE id=? FOR UPDATE")) {
+            p.setInt(1, id);
+            try (ResultSet rows = p.executeQuery()) {
+              if (!rows.next()) return LessonResult.NOT_FOUND;
+              if (rows.getBoolean(1) == value) return LessonResult.SUCCESS;
+            }
+          }
+          try (PreparedStatement p = connection.prepareStatement(
+              "UPDATE lessonDB SET " + column + "=?,updatedAt=CURRENT_TIMESTAMP WHERE id=?")) {
+            p.setBoolean(1, value);
+            p.setInt(2, id);
+            p.executeUpdate();
+          }
+          if (target != null) {
+            try (PreparedStatement p = connection.prepareStatement(
+                "INSERT INTO lessonLockHistoryDB(lessonId,target,locked,actor)"
+                    + " SELECT ?,?,?,userName FROM userDB WHERE id=?")) {
+              p.setInt(1, id);
+              p.setString(2, target);
+              p.setBoolean(3, value);
+              p.setInt(4, session.get());
+              if (p.executeUpdate() != 1) throw new SQLException("Lock actor is unavailable.");
+            }
+          }
+          return LessonResult.SUCCESS;
+        });
   }
 
   private static void bindCore(PreparedStatement p, LessonsLearned lesson, int offset)
@@ -405,7 +453,7 @@ final class LessonStore {
 
   private <T> T transaction(Work<T> work) throws SQLException {
     if (!connection.getAutoCommit())
-      throw new SQLException("Experience changes require their own transaction.");
+      throw new SQLException("Lesson changes require their own transaction.");
     connection.setAutoCommit(false);
     try {
       T result = work.run();

@@ -255,9 +255,9 @@ public class LessonTestingAutomation {
 				SAMPLE_CATEGORY, SAMPLE_SITUATION, SAMPLE_LESSON);
 		LessonResult result = db.updateLesson(hijack, JSMITH);
 		performTestCase("TC-17", "jsmith's update of akim's lesson is refused",
-				result == LessonResult.NOT_OWNER, true);
-		performMessageTestCase("TC-17", "The ownership message is the one in Test Cases.pdf",
-				result.getMessage(), MSG_NOT_OWNER);
+				result == LessonResult.NOT_FOUND, true);
+		performMessageTestCase("TC-17", "The response does not reveal another owner",
+				result.getMessage(), LessonResult.NOT_FOUND.getMessage());
 		performTestCase("TC-17", "akim's lesson is unchanged",
 				SAMPLE_TITLE.equals(LessonTestFixtures.read(db, akimLesson.getLessonId()).getTitle()), true);
 
@@ -303,9 +303,9 @@ public class LessonTestingAutomation {
 		LessonTestFixtures.add(db, akimKeeps);
 		result = db.deleteLesson(akimKeeps.getLessonId(), JSMITH, true);
 		performTestCase("TC-21", "jsmith's delete of akim's lesson is refused",
-				result == LessonResult.NOT_OWNER, true);
-		performMessageTestCase("TC-21", "The ownership message is the one in Test Cases.pdf",
-				result.getMessage(), MSG_NOT_OWNER);
+				result == LessonResult.NOT_FOUND, true);
+		performMessageTestCase("TC-21", "The response does not reveal another owner",
+				result.getMessage(), LessonResult.NOT_FOUND.getMessage());
 		performTestCase("TC-21", "akim's lesson still exists",
 				LessonTestFixtures.read(db, akimKeeps.getLessonId()) != null, true);
 

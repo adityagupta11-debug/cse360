@@ -135,10 +135,10 @@ public final class BackendTests {
     db.getUserAccountDetails("bob");
     check("VG02_CacheDoesNotChangeActor", db.getLesson(id).getOwner().equals("alice"));
     check("VG02_ForgedActingUserRejected", db.updateLesson(other, "bob") == LessonResult.NOT_OWNER);
-    check("VG02_ForeignUpdateRejected", db.updateLesson(other, "alice") == LessonResult.NOT_OWNER);
+    check("VG02_ForeignUpdateRejected", db.updateLesson(other, "alice") == LessonResult.NOT_FOUND);
     check(
         "VG02_ForeignDeleteRejected",
-        db.deleteLesson(other.getLessonId(), "alice", true) == LessonResult.NOT_OWNER);
+        db.deleteLesson(other.getLessonId(), "alice", true) == LessonResult.NOT_FOUND);
     check(
         "VG03_ContributorCannotSetLocks", db.setLessonLock(id, true) == LessonResult.UNAUTHORIZED);
     db.clearAuthenticatedSession();

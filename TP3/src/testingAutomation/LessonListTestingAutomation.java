@@ -432,9 +432,9 @@ public class LessonListTestingAutomation {
 		LessonsLearned edited = new LessonsLearned(akims.getLessonId(), AKIM,
 				"Changed by jsmith", "Coding", SITUATION, LESSON);
 		LessonResult result = all.updateLesson(db, edited, JSMITH);
-		check("updateLesson returns NOT_OWNER", result == LessonResult.NOT_OWNER, true);
-		checkMessage("The ownership message", result.getMessage(),
-				"You can only edit or delete lessons that you added.");
+		check("updateLesson hides unavailable records", result == LessonResult.NOT_FOUND, true);
+		checkMessage("The unavailable lesson message", result.getMessage(),
+				LessonResult.NOT_FOUND.getMessage());
 		check("akim's lesson is unchanged",
 				"Akim's own lesson".equals(LessonTestFixtures.read(db, akims.getLessonId()).getTitle()), true);
 		endTest();
