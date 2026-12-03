@@ -61,6 +61,18 @@ public interface LessonGateway {
   /** Read the current authorized identity, or reject without exposing another owner's data. */
   Lesson read(long id) throws Exception;
 
+  /**
+   * Fetch the assessment and permitted statistics for this Contributor's lesson.
+   * TP2-only gateways have no assessment feature. Tested by AssessmentFeatureTest.
+   *
+   * @param id lesson identity
+   * @return assessment display data, or null for a gateway without TP3 support
+   * @throws Exception if the backend cannot read the lesson
+   */
+  default assessment.ContributorAssessment readAssessment(long id) throws Exception {
+    return null;
+  }
+
   /** Create for the authenticated contributor; return the stored generated identity. */
   long create(Draft draft) throws Exception;
 
