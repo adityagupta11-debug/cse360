@@ -16,6 +16,16 @@ public final class ModelLessonDetails {
     this.gateway = gateway;
   }
 
+  /**
+   * Load the owner's assessment independently of the TP2 edit data.
+   * @param id selected lesson identity
+   * @return assessment view data
+   * @throws Exception when the service denies access or cannot read storage
+   */
+  public assessment.ContributorAssessment loadAssessment(long id) throws Exception {
+    return gateway.readAssessment(id);
+  }
+
   /** Refresh the stored state rather than trusting list snapshots. */
   public LessonGateway.Lesson load(long id) throws Exception {
     return gateway.read(id);

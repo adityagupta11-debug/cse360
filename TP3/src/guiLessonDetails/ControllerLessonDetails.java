@@ -24,6 +24,7 @@ public final class ControllerLessonDetails {
   public void load() {
     try {
       view.populate(model.load(view.id));
+      view.populateAssessment(model.loadAssessment(view.id));
     } catch (Exception e) {
       WindowLayout.failure(view.status, e);
       return;
