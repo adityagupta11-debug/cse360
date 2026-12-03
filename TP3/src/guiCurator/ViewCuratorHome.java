@@ -73,7 +73,7 @@ public class ViewCuratorHome {
 	// GUI Area 1: The breadcrumb, the page title, whose account is being used, and account update
 
 	/** Breadcrumb showing where this page sits in the application. */
-	protected static Label label_Breadcrumb = new Label("TEAM 53 / CURATOR");
+	protected static Label label_Breadcrumb = new Label("CURATOR");
 	/** The page title. */
 	protected static Label label_PageTitle = new Label("All lessons");
 	/** Shows which account is signed in. */

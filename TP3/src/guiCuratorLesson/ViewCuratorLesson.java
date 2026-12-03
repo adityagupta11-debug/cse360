@@ -72,7 +72,7 @@ public class ViewCuratorLesson {
 	// GUI Area 1: The breadcrumb, the lesson's title, and who added it
 
 	/** Breadcrumb showing where this page sits in the application. */
-	protected static Label label_Breadcrumb = new Label("TEAM 53 / CURATOR / LESSON");
+	protected static Label label_Breadcrumb = new Label("CURATOR / LESSON");
 	/** The lesson's title, used as the page title. */
 	protected static Label label_PageTitle = new Label();
 	/** Who added the lesson, its category, and whether a curator has edited it. */
