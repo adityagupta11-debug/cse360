@@ -68,6 +68,18 @@ public final class CurrentRepoGateway implements LessonGateway {
         null);
   }
 
+  /**
+   * Fetch only the owner's assessment projection. Tested by AssessmentFeatureTest.
+   * @param id existing lesson identity
+   * @return the Contributor's score, feedback, and any visible statistics
+   * @throws Exception if the assessment is unavailable
+   */
+  @Override
+  public assessment.ContributorAssessment readAssessment(long id) throws Exception {
+    if (id <= 0 || id > Integer.MAX_VALUE) throw unavailable();
+    return database.getContributorAssessment((int) id);
+  }
+
   public long create(Draft d) throws Exception {
     Rules.lesson(d);
     entityClasses.LessonsLearned s =

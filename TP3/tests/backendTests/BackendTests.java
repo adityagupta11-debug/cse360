@@ -456,6 +456,11 @@ public final class BackendTests {
   /** VG08: add missing columns without replacing existing HW2 rows. */
   private static void migration(Path directory) throws Exception {
     String url = "jdbc:h2:" + directory.resolve("old-hw2");
+    // The old application created registered lesson owners before they could contribute.
+    sql(url, "CREATE TABLE userDB(id INT AUTO_INCREMENT PRIMARY KEY, userName VARCHAR(255)"
+        + " UNIQUE, password VARCHAR(255), contributorRole BOOL DEFAULT FALSE)");
+    sql(url, "INSERT INTO userDB(userName,password,contributorRole)"
+        + " VALUES('alice','" + PASSWORD + "',TRUE)");
     sql(
         url,
         "CREATE TABLE lessonDB(id INT AUTO_INCREMENT PRIMARY KEY,owner VARCHAR(32),title"
@@ -468,7 +473,6 @@ public final class BackendTests {
             + " lesson with enough text.')");
     Database old = new Database(url);
     old.connectToDatabase();
-    register(old, "alice", true, false);
     login(old, "alice");
     check(
         "VG08_MigrationRetainsOldCoreFields",

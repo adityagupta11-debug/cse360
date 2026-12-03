@@ -16,6 +16,8 @@ public final class ViewLessonDetails {
   final Label status = new Label();
   private final LessonFields fields = new LessonFields();
   private final Label meta = WindowLayout.note(""), locks = WindowLayout.note("");
+  private final Label assessment = WindowLayout.note("");
+  private final Label assessmentStatistics = WindowLayout.note("");
   // A.G. (545) TP3 Statistics ST4: empty and unmanaged until a Curator shares statistics.
   private final Label statistics = WindowLayout.note("");
   private final Button edit, delete, experience;
@@ -25,6 +27,10 @@ public final class ViewLessonDetails {
     context = c;
     this.id = id;
     fields.disableEditing();
+    assessment.setId("contributor-assessment");
+    assessmentStatistics.setId("contributor-assessment-statistics");
+    assessment.setVisible(false);
+    assessment.setManaged(false);
     locks.setId("lock-explanation");
     locks.getStyleClass().add("lock-note");
     edit = WindowLayout.button("Edit lesson", "details-edit", () -> ContributorWindows.edit(c, id));
@@ -45,7 +51,8 @@ public final class ViewLessonDetails {
     WindowLayout.show(
         c,
         "View Lesson",
-        new VBox(12, meta, fields, locks, statistics, new HBox(10, edit, experience, delete)),
+        new VBox(12, meta, fields, locks, assessment, statistics, assessmentStatistics,
+            new HBox(10, edit, experience, delete)),
         status,
         c.listHome());
     new ControllerLessonDetails(new ModelLessonDetails(c.gateway()), this).load();
@@ -68,6 +75,10 @@ public final class ViewLessonDetails {
     statistics.setText(shared == null ? "" : "Curator statistics\n" + shared.summary());
     statistics.setVisible(shared != null);
     statistics.setManaged(shared != null);
+    // Keep older per-lesson summaries available when no shared snapshot exists.
+    boolean showAssessmentStatistics = shared == null && !assessmentStatistics.getText().isEmpty();
+    assessmentStatistics.setVisible(showAssessmentStatistics);
+    assessmentStatistics.setManaged(showAssessmentStatistics);
   }
 
   void populate(LessonGateway.Lesson s) {
@@ -97,5 +108,21 @@ public final class ViewLessonDetails {
     edit.setDisable(s.lessonLocked() || s.allFieldsLocked());
     delete.setDisable(s.deletionLocked());
     experience.setDisable(s.lessonLocked() || !context.gateway().supportsExperiences());
+  }
+
+  /** Render only fields returned by the authorized Contributor projection. */
+  void populateAssessment(assessment.ContributorAssessment overview) {
+    if (overview == null) return;
+    assessment.setText(overview.score() == null
+        ? "This lesson has not been assessed yet."
+        : "Assessment: " + overview.score() + "/100\nFeedback: " + overview.feedback());
+    assessment.setVisible(true);
+    assessment.setManaged(true);
+    var totals = overview.statistics();
+    if (totals != null) {
+      assessmentStatistics.setText("Experience summary: " + totals.experiences() + " attempts, "
+          + totals.durationHours().stripTrailingZeros().toPlainString() + " elapsed hours, "
+          + totals.effortHours().stripTrailingZeros().toPlainString() + " effort hours");
+    }
   }
 }

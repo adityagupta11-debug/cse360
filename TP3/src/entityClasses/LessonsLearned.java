@@ -35,6 +35,14 @@ package entityClasses;
  *     curator has edited it."
  */
 public class LessonsLearned {
+    /** @return the persisted owner identity, or zero when no account is bound */
+    public int getOwnerUserId() { return ownerUserId; }
+
+    /** Map the owner identity from storage. Writes authorize from the signed-in account.
+     * @param value persisted account identity
+     */
+    public void setOwnerUserId(int value) { ownerUserId = value; }
+
     /** VG08: database creation time; pre-TP2 records use schema migration time. */
     public java.time.LocalDateTime getCreatedAt() { return createdAt; }
     /** VG08: latest persisted core/lock/experience change; supports future curator auditing. */
@@ -70,6 +78,7 @@ public class LessonsLearned {
 	 * information")
 	 */
 	private int lessonId;			// Assigned by the database; 0 means not yet stored
+	private int ownerUserId;        // Persisted identity for access checks
 	private String owner;			// Username of the contributor who added the lesson
 	private String title;
 	private String category;
