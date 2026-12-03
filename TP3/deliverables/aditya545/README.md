@@ -14,6 +14,6 @@ Other files in this folder:
   TEAM-M04 and TEAM-M05. It uses the same fields as Kanish's file.
 - `Manual Tests - Statistics.pdf`: the same tests as a multilevel outline. Rebuild it with
   `python deliverables/aditya545/build_manual_tests.py`.
-- `design/statistics-classes.dot` and `design/statistics-classes.png`: the class diagram, ready
-  to be added to the team's `Detailed Design.pdf`. The use cases and the CRC information are in
+- `design/Statistics.asta` and `design/Statistics Class Diagram.png`: the Astah class diagram,
+  ready to be added to the team's `Detailed Design.pdf`. The use cases and the CRC information are in
   `STATISTICS.md` (Design).
