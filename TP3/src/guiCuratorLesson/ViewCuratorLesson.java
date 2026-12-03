@@ -271,6 +271,12 @@ public class ViewCuratorLesson {
         refineWording.setOnAction(event -> guiRefinement.ViewRefinement.display(theStage, theUser, theLessonId));
         theRootPane.getChildren().add(refineWording);
 
+        Button searchTerms = new Button("Search terms");
+        searchTerms.setId("curator-search-terms");
+        setupButtonUI(searchTerms, 125, 555, bottomY, false);
+        searchTerms.setOnAction(event -> guiSearchTerms.ViewSearchTerms.display(theStage, theUser, theLessonId));
+        theRootPane.getChildren().add(searchTerms);
+
 		// A.G. (545) TP3 Statistics (backlog item 6).  Placed at the right end of the reserved
 		// row so the KAN-30 Search terms button (x 555-680) keeps its position when it merges.
 		Button statistics = new Button("Statistics");
