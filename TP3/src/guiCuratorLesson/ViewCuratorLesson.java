@@ -196,9 +196,15 @@ public class ViewCuratorLesson {
 		setupLabelUI(label_Breadcrumb, 11, FontWeight.BOLD, COLOR_MUTED, 30, 16);
 		setupLabelUI(label_PageTitle, 22, FontWeight.BOLD, COLOR_TEXT, 30, 32);
 		// A long title is cut off with "..." instead of running off the window
-		label_PageTitle.setMaxWidth(width - 60);
+		label_PageTitle.setMaxWidth(width - 210);
 		label_PageTitle.setTextOverrun(OverrunStyle.ELLIPSIS);
 		setupLabelUI(label_Details, 13, FontWeight.NORMAL, COLOR_MUTED, 30, 64);
+        label_Details.setMaxWidth(width - 210);
+        Button assessLesson = new Button("Assess lesson");
+        assessLesson.setId("curator-assess");
+        setupButtonUI(assessLesson, 135, width - 165, 37, false);
+        assessLesson.setOnAction(event -> guiAssessment.ViewAssessment.display(theStage, theUser, theLessonId));
+        theRootPane.getChildren().add(assessLesson);
 
 		// GUI Area 2, left card: the lesson's content
 		double cardY = 94;
