@@ -271,6 +271,15 @@ public class ViewCuratorLesson {
         searchTerms.setOnAction(event -> guiSearchTerms.ViewSearchTerms.display(theStage, theUser, theLessonId));
         theRootPane.getChildren().add(searchTerms);
 
+		// A.G. (545) TP3 Statistics (backlog item 6).  Placed at the right end of the reserved
+		// row so the KAN-30 Search terms button (x 555-680) keeps its position when it merges.
+		Button statistics = new Button("Statistics");
+		statistics.setId("curator-statistics");
+		setupButtonUI(statistics, 80, 690, bottomY, false);
+		statistics.setOnAction(event ->
+				guiStatistics.ViewStatistics.display(theStage, theUser, theLessonId));
+		theRootPane.getChildren().add(statistics);
+
 		// The cards are added first so they are drawn behind the widgets placed on them
 		theRootPane.getChildren().addAll(
 			label_Breadcrumb, label_PageTitle, label_Details,

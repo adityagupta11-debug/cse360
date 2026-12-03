@@ -120,6 +120,16 @@ public final class CurrentRepoGateway implements LessonGateway {
     return additional.addExperience(id, e);
   }
 
+  /**
+   * A.G. (545) TP3 Statistics, story ST4. Ownership, visibility and the contributor projection
+   * are all enforced by Database.getSharedLessonStatistics, so nothing is checked twice here.
+   * Tested by StatisticsFeatureTest.visibilityFollowsCurator.
+   */
+  @Override
+  public entityClasses.SharedStatistics statistics(long id) throws Exception {
+    return database.getSharedLessonStatistics((int) id);
+  }
+
   private static IllegalArgumentException unavailable() {
     return new IllegalArgumentException(
         "Lesson is unavailable. Refresh your own lesson list and select it again.");

@@ -16,6 +16,8 @@ public final class ViewLessonDetails {
   final Label status = new Label();
   private final LessonFields fields = new LessonFields();
   private final Label meta = WindowLayout.note(""), locks = WindowLayout.note("");
+  // A.G. (545) TP3 Statistics ST4: empty and unmanaged until a Curator shares statistics.
+  private final Label statistics = WindowLayout.note("");
   private final Button edit, delete, experience;
   private boolean loaded;
 
@@ -37,10 +39,13 @@ public final class ViewLessonDetails {
     edit.setDisable(true);
     delete.setDisable(true);
     experience.setDisable(true);
+    statistics.setId("details-statistics");
+    statistics.setWrapText(true);
+    showStatistics(null);
     WindowLayout.show(
         c,
         "View Lesson",
-        new VBox(12, meta, fields, locks, new HBox(10, edit, experience, delete)),
+        new VBox(12, meta, fields, locks, statistics, new HBox(10, edit, experience, delete)),
         status,
         c.listHome());
     new ControllerLessonDetails(new ModelLessonDetails(c.gateway()), this).load();
@@ -49,6 +54,20 @@ public final class ViewLessonDetails {
 
   public static void display(WindowContext c, long id, String message) {
     new ViewLessonDetails(c, id, message);
+  }
+
+  /**
+   * A.G. (545) TP3 Statistics, story ST4: shows the statistics a Curator shared for this lesson,
+   * or nothing. The label is unmanaged while empty so the page layout is unchanged for lessons
+   * without shared statistics. Tested by StatisticsFeatureTest.visibilityFollowsCurator (data)
+   * and manual test AG-M04 (display).
+   *
+   * @param shared the shared statistics, or null
+   */
+  void showStatistics(entityClasses.SharedStatistics shared) {
+    statistics.setText(shared == null ? "" : "Curator statistics\n" + shared.summary());
+    statistics.setVisible(shared != null);
+    statistics.setManaged(shared != null);
   }
 
   void populate(LessonGateway.Lesson s) {

@@ -16,6 +16,7 @@ public final class Tp3DemoData {
       int first=add(db,"alice","JavaFX launch configuration","Tools and Setup","The team could not start the JavaFX application in Eclipse.","Configure the module path before running the JavaFX application.");
       add(db,"bob","Resolve merge conflicts early","Teamwork","Two members changed the same file before the deadline.","Review shared changes and merge them before the final recording.");
       login(db,"alice");if(db.getExperiences(first).isEmpty())db.addExperience(first,new LessonExperience(first,"Verified the launch configuration","Checked the module path and launched the application",new BigDecimal("2.5"),List.of(new LessonExperience.Effort("Kanish Garg",new BigDecimal("1.5")),new LessonExperience.Effort("Joshua Luther",new BigDecimal("1")))));
+      StatisticsDemoData.seed(db,first); // A.G. (545): TP3 Statistics demonstration data
       login(db,"curator");db.setCuratorData(first,"Private instructional note: must not appear to Viewer.","startup modulepath launch setup");
       System.out.println("Isolated TP3 demo ready. Viewer: viewer; Curator: curator. Demo-only password: DemoPass1!");
     }finally{db.closeConnection();}
