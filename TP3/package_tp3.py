@@ -94,10 +94,13 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     dev.build()
     dev.compile_tests()
-    application = sorted((ROOT / 'src').rglob('*.java'))
-    application = [p for p in application if p.name != 'module-info.java']
+    source = [p for p in sorted((ROOT / 'src').rglob('*.java')) if p.name != 'module-info.java']
+    # J.L.'s HW3 JUnit tests live in src/database and src/guiCuratorLesson, so test code is
+    # recognized by its JUnit import rather than by folder.
+    junit = [p for p in source if 'org.junit' in p.read_text(encoding='utf-8')]
+    application = [p for p in source if p not in junit]
     tests = sorted((ROOT / 'tests').rglob('*.java'))
-    tests += sorted((ROOT / 'src' / 'testingAutomation').glob('*.java'))
+    tests += sorted((ROOT / 'src' / 'testingAutomation').glob('*.java')) + junit
     javadoc('New Code Javadoc', application, out)
     javadoc('Test Code Javadoc', tests, out)
     source_zip(out)
