@@ -77,6 +77,7 @@ public class Database {
 	private Connection connection = null;		// Singleton to access the database 
 	private LessonStore lessonStore; // VG01-09: shares this connection and authenticated identity
 	private Tp3LessonServices tp3Services;
+	private SearchTermServices searchTermServices;	// KAN-30
 	private StatisticsServices statisticsServices;	// A.G. (545): TP3 Curator statistics
 	private LessonLockManager lockManager;	// J.L. HW3 prototype: Curator locks with a history
 	private Statement statement = null;			// The H2 Statement is used to construct queries
@@ -145,6 +146,7 @@ public class Database {
             // checked against the same signed-in user as every other lesson operation
             lockManager = new LessonLockManager(connection, () -> authenticatedUserId);
             tp3Services = new Tp3LessonServices(connection, () -> authenticatedUserId);
+            searchTermServices = new SearchTermServices(connection, tp3Services::curator);
             // A.G. (545): reuses KAN-31's Curator check so both features apply one role rule
             statisticsServices = new StatisticsServices(connection, tp3Services::curator,
                     () -> authenticatedUserId);
@@ -1915,6 +1917,102 @@ public class Database {
     public synchronized String getCuratorNotes(int lessonId) throws SQLException {
         return lessonStore.curatorNotes(lessonId);
     }
+
+
+	/*******
+	 * <p> Method: List&lt;String&gt; getSearchTerms(int lessonId) </p>
+	 *
+	 * <p> Description: KAN-30.  Returns a lesson's saved search terms to a Curator.</p>
+	 *
+	 * @param lessonId the lesson
+	 *
+	 * @return the saved terms, or an empty list
+	 *
+	 * @throws SQLException on a database failure
+	 *
+	 * <p> Tested by SearchTermFeatureTest.onlyCuratorsMayUseSearchTerms. </p>
+	 */
+	public synchronized java.util.List<String> getSearchTerms(int lessonId) throws SQLException {
+		return searchTermServices.terms(lessonId);
+	}
+
+	/*******
+	 * <p> Method: SearchTermProposal createSearchTermProposal(int lessonId, int curatorId,
+	 * List&lt;String&gt; expectedCurrent, List&lt;String&gt; suggested, String source) </p>
+	 *
+	 * <p> Description: KAN-30.  Stores AI suggestions as a pending review.</p>
+	 *
+	 * @param lessonId the lesson
+	 * @param curatorId the Curator id captured when the page was loaded
+	 * @param expectedCurrent the saved terms the page showed
+	 * @param suggested the raw AI terms
+	 * @param source the AI tool
+	 *
+	 * @return the PENDING proposal
+	 *
+	 * @throws SQLException on a database failure
+	 *
+	 * <p> Tested by SearchTermFeatureTest.proposalDoesNotChangeSavedTerms. </p>
+	 */
+	public synchronized entityClasses.SearchTermProposal createSearchTermProposal(int lessonId,
+			int curatorId, java.util.List<String> expectedCurrent, java.util.List<String> suggested,
+			String source) throws SQLException {
+		return searchTermServices.propose(lessonId, curatorId, expectedCurrent, suggested, source);
+	}
+
+	/*******
+	 * <p> Method: SearchTermProposal getSearchTermProposal(String id) </p>
+	 *
+	 * <p> Description: KAN-30.  Reads a review owned by the signed-in Curator.</p>
+	 *
+	 * @param id the review's UUID
+	 *
+	 * @return the proposal and its status
+	 *
+	 * @throws SQLException on a database failure
+	 *
+	 * <p> Tested by SearchTermFeatureTest.otherCuratorCannotSeeOrSaveReview. </p>
+	 */
+	public synchronized entityClasses.SearchTermProposal getSearchTermProposal(String id)
+			throws SQLException {
+		return searchTermServices.proposal(id);
+	}
+
+	/*******
+	 * <p> Method: void saveSearchTerms(int lessonId, List&lt;String&gt; expectedCurrent,
+	 * List&lt;String&gt; finalTerms, String proposalId) </p>
+	 *
+	 * <p> Description: KAN-30.  Saves the reviewed list and completes the review, if any.</p>
+	 *
+	 * @param lessonId the lesson
+	 * @param expectedCurrent the saved terms the page showed
+	 * @param finalTerms the complete list to save
+	 * @param proposalId the pending review, or null for a manual edit
+	 *
+	 * @throws SQLException on a database failure
+	 *
+	 * <p> Tested by SearchTermFeatureTest.savedTermsAreSearchableByViewers and
+	 * staleTermsAreNotOverwritten. </p>
+	 */
+	public synchronized void saveSearchTerms(int lessonId, java.util.List<String> expectedCurrent,
+			java.util.List<String> finalTerms, String proposalId) throws SQLException {
+		searchTermServices.save(lessonId, expectedCurrent, finalTerms, proposalId);
+	}
+
+	/*******
+	 * <p> Method: void discardSearchTermProposal(String id) </p>
+	 *
+	 * <p> Description: KAN-30.  Marks a pending review DISCARDED.</p>
+	 *
+	 * @param id the pending review
+	 *
+	 * @throws SQLException on a database failure
+	 *
+	 * <p> Tested by SearchTermFeatureTest.discardLeavesTermsUntouched. </p>
+	 */
+	public synchronized void discardSearchTermProposal(String id) throws SQLException {
+		searchTermServices.discard(id);
+	}
 
 
 	/*-*******************************************************************************************

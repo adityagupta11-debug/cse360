@@ -26,18 +26,7 @@ class Tp3WindowTests extends FeatureFixture {
 
   @BeforeAll
   static void toolkit() throws Exception {
-    var ready = new CompletableFuture<Void>();
-    Platform.startup(
-        () -> {
-          Platform.setImplicitExit(false);
-          ready.complete(null);
-        });
-    ready.get(15, TimeUnit.SECONDS);
-  }
-
-  @AfterAll
-  static void stopToolkit() {
-    Platform.exit();
+    FxToolkit.start();
   }
 
   private void fx(Checked action) throws Exception {
