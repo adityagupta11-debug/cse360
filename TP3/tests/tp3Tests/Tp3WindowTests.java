@@ -157,6 +157,7 @@ class Tp3WindowTests extends FeatureFixture {
           button("refine-discard").fire();
           button("tp3-back").fire();
           assertNotNull(button("curator-refine"));
+          assessmentWorkflow();
           stage.close();
         });
   }
@@ -238,6 +239,31 @@ class Tp3WindowTests extends FeatureFixture {
           assertTrue(status().contains("Curator"));
           stage.close();
         });
+  }
+
+  private void assessmentWorkflow() throws Exception {
+    button("curator-assess").fire();
+    assertFalse(text("assessment-content").isEditable());
+    text("assessment-score").setText("101");
+    text("assessment-feedback").setText("Include the tested launch configuration.");
+    button("assessment-save").fire();
+    assertTrue(status().contains("0 to 100"));
+    assertEquals("Include the tested launch configuration.", text("assessment-feedback").getText());
+    text("assessment-score").setText("90");
+    button("assessment-save").fire();
+    assertTrue(status().contains("Assessment saved"));
+    button("tp3-back").fire();
+    assertNotNull(button("curator-assess"));
+
+    login("alice");
+    guiMyLessons.ViewMyLessons.displayMyLessons(stage, user("alice", false, true, false, false));
+    ((ListView<?>) root().lookup("#my-lessons-list")).getSelectionModel().select(0);
+    button("my-lessons-open").fire();
+    Label assessment = (Label) root().lookup("#contributor-assessment");
+    assertTrue(assessment.isVisible());
+    assertTrue(assessment.getText().contains("90/100"));
+    assertTrue(assessment.getText().contains("Include the tested launch configuration."));
+    assertFalse(root().lookup("#contributor-assessment-statistics").isVisible());
   }
 
   private void capture(String name) throws Exception {
